@@ -204,8 +204,9 @@
     <li>Satu deluge per komplek, tetapi <b>cabang tiap trafo independent</b>: sensor temperatur <b>95°C per trafo</b> menyalakan semprotan trafo itu saja secara automatic — trafo lain di komplek yang sama <b>tetap diam, tidak ikut menyembur</b>.</li>
     <li><b>Override manual per trafo</b> dari menu (dan box merah push-pull di depan pagar tiap trafo): trafo bisa dinyalakan manual satu-satu tanpa menyalakan trafo lain.</li>
     <li><b>Semua pipa merah fire suppression di dalam pagar</b>: ring atas, ring bawah, riser vertikal, jalur distribusi, dan stasiun deluge tiap komplek berada di dalam pagar — tidak ada pipa merah di luar pagar.</li>
+    <li>Ukuran lapangan: <b>panjang gedung power house 60 m</b> per gedung, <b>celah antar gedung 20 m</b>, dan <b>jembatan penghubung 20 m tepat di tengah celah</b> itu — ujung jembatan rata dengan tepi dalam kedua gedung (garis + label dimensi di model).</li>
     <li>GT1–GT4 baris depan menghadap jalan aspal, tiap UAT di belakang main unit-nya dekat power house, common di samping kanan UAT1 dan kanan UAT3. Gedung power house terpisah dua oleh jalan pemisah, hanya jembatan penghubung tertutup di ketinggian yang menyambung.</li>
-    <li>Tiap trafo: <b>pipa merah fire suppression dua level atas+bawah</b> seperti existing — ring atas dengan pendent nozzle, ring bawah dekat gravel, riser vertikal di sudut. Tangki common silinder horizontal panjang di sebelah badan, bukan di atasnya.</li>
+    <li>Tiap trafo: <b>pipa merah fire suppression dua level atas+bawah</b> seperti existing — ring atas dengan pendent nozzle <b>menyemprot turun</b>, ring bawah dekat gravel dengan nozzle <b>menyemprot naik ke badan trafo</b>, riser vertikal di sudut. Saat deluge aktif, semprotan keluar <b>dari atas dan bawah sekaligus</b>, hanya di trafo yang aktif. Tangki common silinder horizontal panjang di sebelah badan, bukan di atasnya.</li>
     <li>Existing: <b>nitrogen manual</b> → rencana upgrade <b>air otomatis</b> sesuai asesmen NP pusat. Suplai dari <b>hydrant</b> + <b>tank air 10 m³</b>.</li>
   </ul>
   <div class="note">Catatan: model ilustrasi konsep dari foto &amp; video survey — bukan gambar fabrikasi. Dimensi, jumlah nozzle, dan routing pipa wajib verifikasi lapangan.</div>
@@ -242,18 +243,18 @@ app.appendChild(renderer.domElement);
 
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0xa9c8de);
-scene.fog=new THREE.Fog(0xb8d0e2,115,270);
+scene.fog=new THREE.Fog(0xb8d0e2,195,430);
 
 var portrait=innerWidth<innerHeight;
 var camera=new THREE.PerspectiveCamera(portrait?55:45,innerWidth/innerHeight,0.1,400);
-var CAM_HOME=portrait?new THREE.Vector3(36,44,88):new THREE.Vector3(28,32,70);
+var CAM_HOME=portrait?new THREE.Vector3(48,60,140):new THREE.Vector3(36,44,106);
 var TGT_HOME=new THREE.Vector3(0,2,-3);
 camera.position.copy(CAM_HOME);
 
 var controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.target.copy(TGT_HOME);
 controls.enableDamping=true; controls.dampingFactor=0.08;
-controls.maxPolarAngle=Math.PI*0.495; controls.minDistance=4; controls.maxDistance=150;
+controls.maxPolarAngle=Math.PI*0.495; controls.minDistance=4; controls.maxDistance=205;
 controls.autoRotate=true; controls.autoRotateSpeed=0.45;
 renderer.domElement.addEventListener('pointerdown',function(){controls.autoRotate=false;},{once:true});
 
@@ -261,7 +262,7 @@ scene.add(new THREE.HemisphereLight(0xcfe6f7,0x8a8f7a,0.95));
 var sun=new THREE.DirectionalLight(0xfff2dd,2.4);
 sun.position.set(20,30,16); sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
-sun.shadow.camera.left=-82;sun.shadow.camera.right=82;sun.shadow.camera.top=56;sun.shadow.camera.bottom=-56;
+sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=56;sun.shadow.camera.bottom=-56;
 sun.shadow.camera.far=140; sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.03;
 scene.add(sun);
 var fill=new THREE.DirectionalLight(0xd6e8f5,0.5); fill.position.set(-16,12,-14); scene.add(fill);
@@ -409,17 +410,17 @@ function register(group,title,body){
 /* ---------- ground, road, apron ---------- */
 var ground=new THREE.Mesh(new THREE.PlaneGeometry(320,220),M.grass);
 ground.rotation.x=-Math.PI/2; ground.position.y=-0.34; ground.receiveShadow=true; scene.add(ground);
-[-27,27].forEach(function(ax){                                        /* apron terbelah dua: koridor jalan pemisah gedung terbuka */
-  box(44,0.3,19.6,M.concrete,ax,-0.15,-3.8).castShadow=false;
+[-32.5,32.5].forEach(function(ax){                                    /* apron terbelah dua: final membentang 7,5..71,5 mengikuti gedung 60 m sampai tepi jalan pemisah, koridor celah 20 m terbuka */
+  box(64,0.3,19.6,M.concrete,ax,-0.15,-3.8).castShadow=false;
 });
 [-35,-10.5,10.5,35].forEach(function(cx){        /* lantai pelat hijau depan tiap main unit */
   var gf0=box(7.6,0.06,0.95,std(0x3e7d5a,0.85,0.05),cx,0.03,5.95); gf0.castShadow=false;
   for(var gf=0;gf<4;gf++) box(0.06,0.02,0.95,M.black,cx-3+gf*2,0.07,5.95).castShadow=false;
 });
-var road=box(130,0.1,7.2,M.asphalt,0,-0.05,10.4); road.castShadow=false; /* jalan utama di depan barisan GT */
-box(130,0.04,0.22,M.white,0,0.02,7.05).castShadow=false;
-box(130,0.04,0.18,std(0xd8d8d2,0.9,0),0,0.02,10.4).castShadow=false;
-for(var dash=0;dash<28;dash++) box(1.6,0.045,0.2,M.white,-54+dash*4,0.03,10.4).castShadow=false;
+var road=box(178,0.1,7.2,M.asphalt,0,-0.05,10.4); road.castShadow=false; /* jalan utama di depan barisan GT */
+box(178,0.04,0.22,M.white,0,0.02,7.05).castShadow=false;
+box(178,0.04,0.18,std(0xd8d8d2,0.9,0),0,0.02,10.4).castShadow=false;
+for(var dash=0;dash<44;dash++) box(1.6,0.045,0.2,M.white,-86+dash*4,0.03,10.4).castShadow=false;
 /* jalan akses masuk gedung: tegak lurus dari jalan utama, memisah komplek GT1-GT2 dan GT3-GT4 */
 var ACCESS_X=[-18.5,27];
 var accessRoads=new THREE.Group(); scene.add(accessRoads);
@@ -437,7 +438,7 @@ register(accessRoads,'Jalan Akses Masuk Gedung','Jalan akses aspal tegak lurus d
 (function(){
   var pts=[];
   for(var x=-47;x<=47;x+=3.2){
-    if(Math.abs(x-ACCESS_X[0])<3.4||Math.abs(x-ACCESS_X[1])<3.4||Math.abs(x)<4.6)continue; /* celah jalan pemisah gedung */
+    if(Math.abs(x-ACCESS_X[0])<3.4||Math.abs(x-ACCESS_X[1])<3.4)continue; /* celah jalan akses; bollard terdekat mengapit jalan pemisah tengah */
     pts.push(x);
   }
   var bz=6.45;
@@ -455,26 +456,29 @@ register(accessRoads,'Jalan Akses Masuk Gedung','Jalan akses aspal tegak lurus d
 /* ---------- power house (biru-oranye, struktur kuning di atas) ---------- */
 var powerHouse=new THREE.Group(); powerHouse.position.set(0,0,-3.5); scene.add(powerHouse);
 (function(){
-  /* dua gedung terpisah: unit 1-2 di kiri, unit 3-4 di kanan, celah jalan di tengah (x -6..6) */
-  [-27,27].forEach(function(bx){
-    box(42,12.5,9,M.phBlue,bx,6.25,-14.5,powerHouse).castShadow=false;
-    box(42.6,0.55,9.6,M.phWhite,bx,12.78,-14.5,powerHouse).castShadow=false; /* atap sendiri per gedung, berhenti di celah jalan */
-    box(42.6,0.3,0.4,M.phOrange,bx,12.45,-9.75,powerHouse).castShadow=false;
-    box(42,3.4,0.4,M.phTeal,bx,1.7,-9.85,powerHouse).castShadow=false;      /* dinding bawah teal */
-    box(42,0.9,0.5,M.phOrange,bx,8.6,-9.8,powerHouse).castShadow=false;     /* band oranye */
-    box(42,0.7,0.5,M.phOrange,bx,12.2,-9.8,powerHouse).castShadow=false;
-    [5.6,10.4].forEach(function(y){ box(40,2.6,0.25,M.phDark,bx,y,-9.9,powerHouse).castShadow=false; });
+  /* dua gedung terpisah, PANJANG 60 m per gedung (ukuran Ido, 1 satuan = 1 m):
+     unit 1-2 di kiri, unit 3-4 di kanan. Koordinat di sini pra-geser +-33;
+     sesudah pergeseran komplek (SHIFT=7) pusat gedung x=-40 dan x=40,
+     tepi dalam x=-10 dan x=10, celah antar gedung tepat 20 m di tengah */
+  [-33,33].forEach(function(bx){
+    box(60,12.5,9,M.phBlue,bx,6.25,-14.5,powerHouse).castShadow=false;
+    box(60.6,0.55,9.6,M.phWhite,bx,12.78,-14.5,powerHouse).castShadow=false; /* atap sendiri per gedung, berhenti di celah jalan */
+    box(60.6,0.3,0.4,M.phOrange,bx,12.45,-9.75,powerHouse).castShadow=false;
+    box(60,3.4,0.4,M.phTeal,bx,1.7,-9.85,powerHouse).castShadow=false;      /* dinding bawah teal */
+    box(60,0.9,0.5,M.phOrange,bx,8.6,-9.8,powerHouse).castShadow=false;     /* band oranye */
+    box(60,0.7,0.5,M.phOrange,bx,12.2,-9.8,powerHouse).castShadow=false;
+    [5.6,10.4].forEach(function(y){ box(58,2.6,0.25,M.phDark,bx,y,-9.9,powerHouse).castShadow=false; });
     /* dinding samping menghadap celah jalan: cladding teal bawah + trim oranye tepi */
-    var innerX=bx<0?-6:6;
+    var innerX=bx<0?-3:3; /* dinding samping di tepi dalam gedung, final x=+-10 */
     box(0.25,3.4,9,M.phTeal,innerX,1.7,-14.5,powerHouse).castShadow=false;
     box(0.3,12.5,0.55,M.phOrange,innerX,6.25,-9.8,powerHouse).castShadow=false;
     box(0.22,2.6,7.5,M.phDark,innerX,10.4,-14.5,powerHouse).castShadow=false;
   });
   var colGeo=new THREE.BoxGeometry(0.42,12.5,0.55);
-  var cols=new THREE.InstancedMesh(colGeo,M.phWhite,24);
+  var cols=new THREE.InstancedMesh(colGeo,M.phWhite,32);
   var mtx=new THREE.Matrix4(), ci=0;
-  [-27,27].forEach(function(bx){
-    for(var i=0;i<12;i++){mtx.makeTranslation(bx-20.9+i*3.8,6.25,-9.75);cols.setMatrixAt(ci++,mtx);}
+  [-33,33].forEach(function(bx){
+    for(var i=0;i<16;i++){mtx.makeTranslation(bx-29+i*(58/15),6.25,-9.75);cols.setMatrixAt(ci++,mtx);}
   });
   powerHouse.add(cols);
   /* struktur kuning di atas (duct/platform) berulang per unit */
@@ -492,12 +496,19 @@ var powerHouse=new THREE.Group(); powerHouse.position.set(0,0,-3.5); scene.add(p
       new THREE.MeshStandardMaterial({map:signTex(s[0]),roughness:0.6}));
     sign.position.set(s[1],7.35,-9.55); powerHouse.add(sign);
   });
+  /* garis dimensi panjang gedung 60 m di atas fasad tiap gedung */
+  [-33,33].forEach(function(bx){
+    pipeBetween(new THREE.Vector3(bx-30,14.1,-9.6),new THREE.Vector3(bx+30,14.1,-9.6),0.05,M.yellow,powerHouse);
+    [bx-30,bx+30].forEach(function(tx){
+      pipeBetween(new THREE.Vector3(tx,13.55,-9.6),new THREE.Vector3(tx,14.65,-9.6),0.05,M.yellow,powerHouse);
+    });
+  });
 })();
 (function(){
   var bigSign=new THREE.Mesh(new THREE.PlaneGeometry(13,1.6),
     new THREE.MeshStandardMaterial({map:signTex('PLTU BUKIT ASAM  4×65 MW'),roughness:0.6}));
-  bigSign.position.set(-27,13.6,-13.05); scene.add(bigSign);
-  box(13.4,1.9,0.3,M.phOrange,-27,13.6,-13.3).castShadow=false;
+  bigSign.position.set(-33,13.6,-13.05); scene.add(bigSign);
+  box(13.4,1.9,0.3,M.phOrange,-33,13.6,-13.3).castShadow=false;
   /* cerobong merah-putih di belakang power house */
   var chim=new THREE.Group(); chim.position.set(-40,0,-32); scene.add(chim);
   for(var i=0;i<6;i++)cyl(1.7-i*0.09,1.85-i*0.09,4.4,i%2?M.white:M.red,0,2.2+i*4.4,0,chim,20).castShadow=false;
@@ -510,7 +521,7 @@ var powerHouse=new THREE.Group(); powerHouse.position.set(0,0,-3.5); scene.add(p
   k3.position.set(42.5,1.85,6.0); scene.add(k3);
   box(0.08,1.9,0.08,M.steelDark,42.5,0.95,5.95);
 })();
-register(powerHouse,'Power House — Dua Gedung Terpisah','Gedung power house biru-oranye terpisah dua: gedung unit 1-2 di kiri dan gedung unit 3-4 di kanan, di antaranya jalan pemisah dengan jembatan penghubung tertutup biru berjendela melintasi di ketinggian. Struktur kuning di atas tiap gedung, di belakang baris UAT dan common. GT1–GT4 di baris depan menghadap jalan aspal, tiap auxiliary UAT di belakang main unit-nya dekat dinding gedung ini, common di samping kanan UAT1 dan kanan UAT3. Jalan akses masuk gedung memisahkan komplek GT1–GT2 dan GT3–GT4. Bus duct abu-abu masuk dari dinding ke tiap trafo.');
+register(powerHouse,'Power House — Dua Gedung 60 m','Gedung power house biru-oranye terpisah dua, panjang 60 m per gedung (ukuran lapangan), dihubungkan jembatan penghubung 20 m: gedung unit 1-2 di kiri dan gedung unit 3-4 di kanan, di antaranya jalan pemisah dengan jembatan penghubung tertutup biru berjendela melintasi di ketinggian. Struktur kuning di atas tiap gedung, di belakang baris UAT dan common. GT1–GT4 di baris depan menghadap jalan aspal, tiap auxiliary UAT di belakang main unit-nya dekat dinding gedung ini, common di samping kanan UAT1 dan kanan UAT3. Jalan akses masuk gedung memisahkan komplek GT1–GT2 dan GT3–GT4. Bus duct abu-abu masuk dari dinding ke tiap trafo.');
 
 /* ---------- shared trafo parts ---------- */
 var fanBlades=[];
@@ -668,8 +679,8 @@ function buildDeluge(parent,hw,hd,ringY,detail){
     }
     nozzles.push({pos:pos.clone().addScaledVector(dir,0.32),dir:dir});
   }
-  /* tiang kuning penyangga ring */
-  [[-hw,-hd],[hw,-hd],[-hw,hd],[hw,hd],[0,-hd],[0,hd]].forEach(function(p){
+  /* tiang kuning penyangga ring di tengah sisi (sudut diisi riser merah) */
+  [[0,-hd],[0,hd],[-hw,0],[hw,0]].forEach(function(p){
     cyl(0.06,0.075,ringY,M.yellow,p[0],ringY/2,p[1],g,10);
     box(0.34,0.14,0.34,M.curb,p[0],0.24,p[1],g);
   });
@@ -678,9 +689,37 @@ function buildDeluge(parent,hw,hd,ringY,detail){
   var lowCurve=new THREE.CatmullRomCurve3(roundedRectPoints(hw,hd,0.9,0.42),true);
   var lowTube=new THREE.Mesh(new THREE.TubeGeometry(lowCurve,96,0.06,10,true),M.red);
   lowTube.castShadow=true; g.add(lowTube);
-  [-hw,hw].forEach(function(rx){
-    pipeBetween(new THREE.Vector3(rx,0.42,hd),new THREE.Vector3(rx,ringY,hd),0.065,M.red,g);
-  });
+  /* riser merah di empat sudut: menyatu utuh dari ring bawah langsung naik ke ring atas
+     tanpa putus — elbow bola di kedua ujung + penghubung pendek ke lengkungan sudut ring
+     (sudut ring membelok menjauhi titik sudut, jadi penghubung ini yang menutup celahnya) */
+  [-1,1].forEach(function(sx){[-1,1].forEach(function(sz){
+    var rx=sx*hw, rz=sz*hd;
+    pipeBetween(new THREE.Vector3(rx,0.42,rz),new THREE.Vector3(rx,ringY,rz),0.065,M.red,g);
+    [0.42,ringY].forEach(function(ry){
+      var elbow=new THREE.Mesh(new THREE.SphereGeometry(0.095,14,10),M.red);
+      elbow.position.set(rx,ry,rz); elbow.castShadow=true; g.add(elbow);
+      pipeBetween(new THREE.Vector3(rx,ry,rz),
+        new THREE.Vector3(rx-sx*0.264,ry,rz-sz*0.264),0.065,M.red,g);
+      var joint=new THREE.Mesh(new THREE.SphereGeometry(0.085,14,10),M.red);
+      joint.position.set(rx-sx*0.264,ry,rz-sz*0.264); joint.castShadow=true; g.add(joint);
+    });
+  });});
+  /* nozzle ring BAWAH: menyemprot NAIK ke badan trafo, pasangan nozzle pendent ring atas
+     yang menyemprot turun — deluge aktif menyembur dari atas DAN bawah sekaligus */
+  for(var li=0;li<count;li++){
+    var lpos=lowCurve.getPointAt(li/count);
+    var linward=new THREE.Vector3(-lpos.x,0,-lpos.z).normalize();
+    var ldir=linward.clone(); ldir.y=1.45; ldir.normalize(); /* upright nozzle miring naik ke badan */
+    if(detail){
+      var lstub=cyl(0.04,0.04,0.2,M.redDark,lpos.x,lpos.y,lpos.z,g,8);
+      lstub.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),ldir);
+      lstub.position.addScaledVector(ldir,0.09);
+      var ltip=cyl(0.07,0.025,0.16,M.brass,lpos.x,lpos.y,lpos.z,g,10);
+      ltip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),ldir);
+      ltip.position.addScaledVector(ldir,0.24);
+    }
+    nozzles.push({pos:lpos.clone().addScaledVector(ldir,0.32),dir:ldir});
+  }
   if(detail){
     /* kabel linear heat detector mengikuti ring */
     var scurve=new THREE.CatmullRomCurve3(roundedRectPoints(hw,hd,0.9,ringY+0.17),true);
@@ -898,31 +937,41 @@ register(fireWall,'Tembok Api (Fire Wall)','Tembok api beton antara main unit GT
 
 /* ---------- jalan pemisah gedung + jembatan penghubung (tanda hijau foto survey) ---------- */
 var centralRoad=new THREE.Group(); scene.add(centralRoad);
-var cr=box(14,0.09,37,M.asphalt,0,0.0,-4.5,centralRoad); cr.castShadow=false;
-box(0.18,0.04,34,M.white,-6.5,0.06,-5,centralRoad).castShadow=false;
-box(0.18,0.04,34,M.white,6.5,0.06,-5,centralRoad).castShadow=false;
+var cr=box(16,0.09,37,M.asphalt,0,0.0,-4.5,centralRoad); cr.castShadow=false; /* jalan lebar 16 m tepat di tengah celah 20 m antar gedung */
+box(0.18,0.04,34,M.white,-7.5,0.06,-5,centralRoad).castShadow=false;
+box(0.18,0.04,34,M.white,7.5,0.06,-5,centralRoad).castShadow=false;
 for(var cd=0;cd<10;cd++) box(0.2,0.045,1.5,M.white,0,0.06,11.5-cd*3.4,centralRoad).castShadow=false;
-register(centralRoad,'Jalan Pemisah Gedung Unit 1-2 dan 3-4','Jalan aspal di tengah yang memberi jarak antara komplek GT1-2 dan komplek GT3-4: gedung power house terpisah dua, jalan ini melintas di celahnya dari jalan utama di depan sampai ke belakang gedung, dan jembatan penghubung tertutup melintasinya di ketinggian.');
+/* garis dimensi celah antar gedung 20 m di tanah depan, dari tepi dalam x=-10 ke x=10 */
+pipeBetween(new THREE.Vector3(-10,0.12,6.3),new THREE.Vector3(10,0.12,6.3),0.05,M.yellow,centralRoad);
+[-10,10].forEach(function(tx){
+  pipeBetween(new THREE.Vector3(tx,0.12,5.85),new THREE.Vector3(tx,0.12,6.75),0.05,M.yellow,centralRoad);
+});
+register(centralRoad,'Jalan Pemisah Gedung Unit 1-2 dan 3-4','Jalan aspal lebar 16 m tepat di tengah celah 20 m antar gedung (tepi dalam gedung x=-10 dan x=10, garis dimensi kuning di tanah depan), memberi jarak antara komplek GT1-2 dan komplek GT3-4: jalan ini melintas di celahnya dari jalan utama di depan sampai ke belakang gedung, dan jembatan penghubung 20 m melintasinya di ketinggian, tepat di tengah celah.');
 var bridge=new THREE.Group(); scene.add(bridge);
-box(26,2.8,2.8,M.phBlue,0,7.0,-12.9,bridge);                        /* koridor tertutup biru, satu-satunya penghubung dua gedung */
-box(25,1.15,0.16,M.phDark,0,7.55,-11.46,bridge).castShadow=false;   /* pita jendela depan */
-box(25,1.15,0.16,M.phDark,0,7.55,-14.34,bridge).castShadow=false;   /* pita jendela belakang */
-for(var bm=-12;bm<=12.01;bm+=1.5) box(0.12,1.15,0.07,M.phWhite,bm,7.55,-11.36,bridge).castShadow=false;
-box(25.6,1.05,0.14,M.phTeal,0,6.15,-11.46,bridge).castShadow=false; /* panel teal bawah jendela */
-box(26.2,0.32,3.0,M.phOrange,0,8.55,-12.9,bridge);                  /* trim oranye atas */
-box(26.2,0.3,3.0,M.phOrange,0,5.45,-12.9,bridge);                   /* trim oranye bawah */
-box(26.4,0.22,3.3,M.phWhite,0,8.82,-12.9,bridge);                   /* atap */
-[-8.2,8.2].forEach(function(bx){
+box(20,2.8,2.8,M.phBlue,0,7.0,-12.9,bridge);                        /* koridor tertutup biru PANJANG 20 m (ukuran Ido), satu-satunya penghubung dua gedung 60 m */
+box(19,1.15,0.16,M.phDark,0,7.55,-11.46,bridge).castShadow=false;   /* pita jendela depan */
+box(19,1.15,0.16,M.phDark,0,7.55,-14.34,bridge).castShadow=false;   /* pita jendela belakang */
+for(var bm=-9;bm<=9.01;bm+=1.5) box(0.12,1.15,0.07,M.phWhite,bm,7.55,-11.36,bridge).castShadow=false;
+box(19.6,1.05,0.14,M.phTeal,0,6.15,-11.46,bridge).castShadow=false; /* panel teal bawah jendela */
+box(20.2,0.32,3.0,M.phOrange,0,8.55,-12.9,bridge);                  /* trim oranye atas */
+box(20.2,0.3,3.0,M.phOrange,0,5.45,-12.9,bridge);                   /* trim oranye bawah */
+box(20.4,0.22,3.3,M.phWhite,0,8.82,-12.9,bridge);                   /* atap */
+[-8.6,8.6].forEach(function(bx){ /* kolom di kedua tepi jalan pemisah, di dalam celah 20 m */
   [-13.9,-11.9].forEach(function(bz){
     cyl(0.22,0.27,5.45,M.phWhite,bx,2.72,bz,bridge,14);
     box(0.8,0.3,0.8,M.curb,bx,0.15,bz,bridge);
   });
 });
-box(17,0.35,0.4,M.steelDark,0,5.22,-11.9,bridge);
-box(17,0.35,0.4,M.steelDark,0,5.22,-13.9,bridge);
-register(bridge,'Jembatan Penghubung Antar Gedung','Jembatan penghubung tertutup biru berjendela di ketinggian, melintasi jalan pemisah dan menghubungkan gedung power house unit 1-2 dengan gedung unit 3-4 — yang ditandai hijau di foto survey. Ditopang kolom putih di kedua tepi jalan, kendaraan lewat bebas di bawahnya.');
+box(17.6,0.35,0.4,M.steelDark,0,5.22,-11.9,bridge);
+box(17.6,0.35,0.4,M.steelDark,0,5.22,-13.9,bridge);
+/* garis dimensi panjang jembatan 20 m di atas atapnya */
+pipeBetween(new THREE.Vector3(-10,9.55,-12.9),new THREE.Vector3(10,9.55,-12.9),0.05,M.yellow,bridge);
+[-10,10].forEach(function(tx){
+  pipeBetween(new THREE.Vector3(tx,9.05,-12.9),new THREE.Vector3(tx,10.05,-12.9),0.05,M.yellow,bridge);
+});
+register(bridge,'Jembatan Penghubung 20 m','Jembatan penghubung tertutup biru berjendela panjang 20 m (ukuran lapangan) di ketinggian, tepat di tengah celah 20 m antar gedung: kedua ujungnya rata dengan tepi dalam gedung x=-10 dan x=10, melintasi jalan pemisah dan menghubungkan gedung power house unit 1-2 dengan gedung unit 3-4 — yang ditandai hijau di foto survey. Ditopang kolom putih di kedua tepi jalan, kendaraan lewat bebas di bawahnya.');
 /* tangki oranye Pelumas Rotor di sisi kanan celah jalan */
-var rotorTank=new THREE.Group(); rotorTank.position.set(5.3,0,-6.8); scene.add(rotorTank);
+var rotorTank=new THREE.Group(); rotorTank.position.set(2.2,0,-6.8); scene.add(rotorTank); /* final x=9,2: sisi kanan jalan pemisah di dalam celah 20 m */
 var rtBody=cyl(1.05,1.05,3.8,std(0xc65a32,0.55,0.25),0,1.45,0,rotorTank,24); rtBody.rotation.x=Math.PI/2;
 [-1.9,1.9].forEach(function(cz){
   var cap=new THREE.Mesh(new THREE.SphereGeometry(1.05,20,14),std(0xb84f2a,0.55,0.25));
@@ -937,7 +986,7 @@ rtLabel.position.set(-1.07,1.45,0); rtLabel.rotation.y=-Math.PI/2; rotorTank.add
 chainFence(rotorTank,1.25,2.35,1.35);
 register(rotorTank,'Tangki Pelumas Rotor','Tangki horizontal oranye bertuliskan Pelumas Rotor di sisi kanan celah jalan pemisah gedung, berpagar kawat, persis di samping jalur jalan seperti di foto survey.');
 /* bangunan biru kecil di sisi kiri celah jalan */
-var guardHut=new THREE.Group(); guardHut.position.set(-5.3,0,-6.8); scene.add(guardHut);
+var guardHut=new THREE.Group(); guardHut.position.set(-2.2,0,-6.8); scene.add(guardHut); /* final x=-9,2: sisi kiri jalan pemisah di dalam celah 20 m */
 box(2.4,2.7,3.0,M.phBlue,0,1.35,0,guardHut);
 box(2.46,1.1,3.06,M.phTeal,0,0.55,0,guardHut);
 box(2.9,0.22,3.5,M.phOrange,0,2.82,0,guardHut);
@@ -1055,7 +1104,9 @@ makeLabel('UAT4',35,6.9,BACK_Z,'#5ea8d8',2.6);
 makeLabel('JALAN AKSES MASUK GEDUNG',-18.5,2.5,7.2,'#d7e7f2',3.6);
 makeLabel('JALAN AKSES MASUK GEDUNG',27,2.5,7.2,'#d7e7f2',3.6);
 makeLabel('JALAN PEMISAH GEDUNG',0,2.6,5.5,'#d7e7f2',3.6);
-makeLabel('JEMBATAN PENGHUBUNG',0,10.4,-12.9,'#7fd0e8',4.0);
+makeLabel('JEMBATAN PENGHUBUNG · 20 m',0,10.4,-12.9,'#7fd0e8',5.2);
+makeLabel('GEDUNG 60 m',-33,15.4,-14.5,'#ffd166',6.4);
+makeLabel('GEDUNG 60 m',33,15.4,-14.5,'#ffd166',6.4);
 makeLabel('RING DELUGE + SENSOR 95°C',-26,5.1,-0.5,'#e2543a',3.6);
 makeLabel('BOX MANUAL PUSH-PULL',-32.4,3.1,5.95,'#ff6b5e',3.1);
 makeLabel('TEMBOK API',10.5,4.55,-2.75,'#bcd4e4',2.5);
@@ -1072,7 +1123,7 @@ var spriteTex=canvasTex(64,64,function(g){
   gr.addColorStop(1,'rgba(180,220,255,0)');
   g.fillStyle=gr; g.fillRect(0,0,64,64);
 });
-var jetMat=new THREE.MeshBasicMaterial({color:0x9fd4ff,transparent:true,opacity:0.15,depthWrite:false,side:THREE.DoubleSide});
+var jetMat=new THREE.MeshBasicMaterial({color:0x9fd4ff,transparent:true,opacity:0.24,depthWrite:false,side:THREE.DoubleSide});
 function buildSpray(built){
   var PER=20, COUNT=built.nozzles.length*PER;
   var geo=new THREE.BufferGeometry();
@@ -1082,7 +1133,7 @@ function buildSpray(built){
     seed[i*4+2]=Math.random()-0.5; seed[i*4+3]=0.82+Math.random()*0.36;
   }
   geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  var mat=new THREE.PointsMaterial({size:0.24,map:spriteTex,transparent:true,opacity:0.85,
+  var mat=new THREE.PointsMaterial({size:0.32,map:spriteTex,transparent:true,opacity:0.92,
     color:0xbfe2ff,depthWrite:false,sizeAttenuation:true});
   var points=new THREE.Points(geo,mat);
   points.frustumCulled=false; points.renderOrder=10; points.visible=false; scene.add(points);
@@ -1128,14 +1179,17 @@ function updateSpray(built,dt){
   sp.points.geometry.attributes.position.needsUpdate=true;
 }
 
-/* ---------- pisahkan dua komplek: celah jalan antar gedung diperlebar nyata ----------
-   Komplek GT1-2 digeser ke kiri, komplek GT3-4 ke kanan, masing-masing 6 satuan.
-   Celah antar gedung jadi 24 satuan (dari 12), apron terbelah, jalan pemisah 14 lebar
-   melintas di tengahnya, dan hanya jembatan tertutup di ketinggian yang menghubungkan
-   kedua gedung — tidak ada dinding/atap yang menyambung. Posisi relatif di dalam
-   tiap komplek tidak berubah. */
+/* ---------- skala final: gedung 60 m, celah 20 m, jembatan 20 m di tengah ----------
+   Komplek GT1-2 digeser ke kiri, komplek GT3-4 ke kanan, masing-masing 7 m.
+   Hasilnya pusat gedung x=-40 dan x=40 (panjang 60 m: membentang -70..-10 dan
+   10..70), tepi dalam x=-10 dan x=10, celah antar gedung tepat 20 m, dan
+   jembatan penghubung 20 m (x=-10..10, tidak digeser) pas mengisi celah itu
+   di tengah — ujungnya rata tepi dalam kedua gedung. Jalan pemisah 16 m
+   melintas di tengah celah, apron terbelah mengikuti tiap gedung, dan hanya
+   jembatan tertutup di ketinggian yang menghubungkan kedua gedung — tidak ada
+   dinding/atap yang menyambung. Posisi relatif di dalam tiap komplek tetap. */
 (function(){
-  var SHIFT=6;
+  var SHIFT=7;
   function shiftX(o){ if(o.position.x!==0) o.position.x+=Math.sign(o.position.x)*SHIFT; }
   scene.children.slice().forEach(function(o){ if(!o.isLight) shiftX(o); });
   [powerHouse,accessRoads,fireWall,towers,labelGroup].forEach(function(g){
@@ -1164,10 +1218,10 @@ function updateSpray(built,dt){
 
 /* ---------- 4 komplek, 4 deluge: zona, label, stasiun deluge per komplek ---------- */
 var KOMPLEK=[
-  {n:1,keys:['gt','uat','common'],x0:-46,x1:-27,cx:-36.5,color:0xc1271f,css:'#c1271f',list:'GT1 + UAT1 + COMMON'},
-  {n:2,keys:['gt2','uat2'],x0:-21,x1:-12,cx:-16.5,color:0xd98a00,css:'#d98a00',list:'GT2 + UAT2'},
-  {n:3,keys:['gt3','uat3','common34'],x0:11.5,x1:30.5,cx:21,color:0x14608f,css:'#14608f',list:'GT3 + UAT3 + COMMON'},
-  {n:4,keys:['gt4','uat4'],x0:36,x1:46,cx:41,color:0x1d7a46,css:'#1d7a46',list:'GT4 + UAT4'}
+  {n:1,keys:['gt','uat','common'],x0:-47,x1:-28,cx:-37.5,color:0xc1271f,css:'#c1271f',list:'GT1 + UAT1 + COMMON'},
+  {n:2,keys:['gt2','uat2'],x0:-22,x1:-13,cx:-17.5,color:0xd98a00,css:'#d98a00',list:'GT2 + UAT2'},
+  {n:3,keys:['gt3','uat3','common34'],x0:12.5,x1:31.5,cx:22,color:0x14608f,css:'#14608f',list:'GT3 + UAT3 + COMMON'},
+  {n:4,keys:['gt4','uat4'],x0:37,x1:47,cx:42,color:0x1d7a46,css:'#1d7a46',list:'GT4 + UAT4'}
 ];
 KOMPLEK.forEach(function(K){
   var zone=new THREE.Group(); scene.add(zone);
@@ -1342,8 +1396,8 @@ document.querySelectorAll('[data-view]').forEach(function(btn){
   btn.addEventListener('click',function(){
     var v=btn.getAttribute('data-view');
     if(v==='home')flyTo(CAM_HOME.x,CAM_HOME.y,CAM_HOME.z,TGT_HOME.x,TGT_HOME.y,TGT_HOME.z);
-    else if(v==='atas')flyTo(0,102,20,0,0,-2);
-    else if(v==='depan')flyTo(0,5.5,54,0,4,-4);
+    else if(v==='atas')flyTo(0,122,26,0,0,-2);
+    else if(v==='depan')flyTo(0,6,66,0,4,-4);
   });
 });
 document.getElementById('btnSpin').addEventListener('click',function(){
@@ -1356,7 +1410,7 @@ document.querySelectorAll('[data-komplek]').forEach(function(btn){
     var n=parseInt(btn.getAttribute('data-komplek'),10);
     if(!n){flyTo(CAM_HOME.x,CAM_HOME.y,CAM_HOME.z,TGT_HOME.x,TGT_HOME.y,TGT_HOME.z);return;}
     var K=KOMPLEK[n-1];
-    flyTo(K.cx+(portrait?10:15),portrait?30:24,portrait?48:40,K.cx,2,-2.5);
+    flyTo(K.cx+(portrait?11:16),portrait?32:26,portrait?52:44,K.cx,2,-2.5);
   });
 });
 
