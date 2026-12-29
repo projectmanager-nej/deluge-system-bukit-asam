@@ -203,10 +203,11 @@
     <li><b>Komplek 4 (2 trafo)</b>: GT4 + UAT4 — dilayani <b>Deluge 4</b>.</li>
     <li>Satu deluge per komplek, tetapi <b>cabang tiap trafo independent</b>: sensor temperatur <b>95°C per trafo</b> menyalakan semprotan trafo itu saja secara automatic — trafo lain di komplek yang sama <b>tetap diam, tidak ikut menyembur</b>.</li>
     <li><b>Override manual per trafo</b> dari menu (dan box merah push-pull di depan pagar tiap trafo): trafo bisa dinyalakan manual satu-satu tanpa menyalakan trafo lain.</li>
-    <li><b>Semua pipa merah fire suppression di dalam pagar</b>: ring atas, ring bawah, riser vertikal, jalur distribusi, dan stasiun deluge tiap komplek berada di dalam pagar — tidak ada pipa merah di luar pagar.</li>
+    <li><b>Semua pipa merah deluge di dalam pagar</b>: tiap trafo hanya ring atas, ring bawah, dan riser vertikal di dalam pagarnya masing-masing — tidak ada pipa merah penghubung antar trafo dan tidak ada pipa merah di luar pagar.</li>
     <li>Ukuran lapangan: <b>panjang gedung power house 60 m</b> per gedung, <b>celah antar gedung 20 m</b>, dan <b>jembatan penghubung 20 m tepat di tengah celah</b> itu — ujung jembatan rata dengan tepi dalam kedua gedung (garis + label dimensi di model).</li>
     <li>GT1–GT4 baris depan menghadap jalan aspal, tiap UAT di belakang main unit-nya dekat power house, common di samping kanan UAT1 dan kanan UAT3. Gedung power house terpisah dua oleh jalan pemisah, hanya jembatan penghubung tertutup di ketinggian yang menyambung.</li>
     <li>Tiap trafo: <b>pipa merah fire suppression dua level atas+bawah</b> seperti existing — ring atas dengan pendent nozzle <b>menyemprot turun</b>, ring bawah dekat gravel dengan nozzle <b>menyemprot naik ke badan trafo</b>, riser vertikal di sudut. Saat deluge aktif, semprotan keluar <b>dari atas dan bawah sekaligus</b>, hanya di trafo yang aktif. Tangki common silinder horizontal panjang di sebelah badan, bukan di atasnya.</li>
+    <li><b>Pipa gede (bus duct) UAT1–UAT4 menyambung ke pipa main unit (GT)</b>: dari atas tiap UAT, ketiga jalur pipa gede abu-abu langsung <b>naik vertikal menyatu</b> ke pipa gede main unit yang melintas di atasnya — rapi satu jalur lurus ke atas, tidak ada lagi jalur mendatar terpisah dari UAT ke dinding power house. Ini pipa gede yang konek ke trafo, bukan pipa merah deluge.</li>
     <li>Existing: <b>nitrogen manual</b> → rencana upgrade <b>air otomatis</b> sesuai asesmen NP pusat. Suplai dari <b>hydrant</b> + <b>tank air 10 m³</b>.</li>
   </ul>
   <div class="note">Catatan: model ilustrasi konsep dari foto &amp; video survey — bukan gambar fabrikasi. Dimensi, jumlah nozzle, dan routing pipa wajib verifikasi lapangan.</div>
@@ -521,7 +522,7 @@ var powerHouse=new THREE.Group(); powerHouse.position.set(0,0,-3.5); scene.add(p
   k3.position.set(42.5,1.85,6.0); scene.add(k3);
   box(0.08,1.9,0.08,M.steelDark,42.5,0.95,5.95);
 })();
-register(powerHouse,'Power House — Dua Gedung 60 m','Gedung power house biru-oranye terpisah dua, panjang 60 m per gedung (ukuran lapangan), dihubungkan jembatan penghubung 20 m: gedung unit 1-2 di kiri dan gedung unit 3-4 di kanan, di antaranya jalan pemisah dengan jembatan penghubung tertutup biru berjendela melintasi di ketinggian. Struktur kuning di atas tiap gedung, di belakang baris UAT dan common. GT1–GT4 di baris depan menghadap jalan aspal, tiap auxiliary UAT di belakang main unit-nya dekat dinding gedung ini, common di samping kanan UAT1 dan kanan UAT3. Jalan akses masuk gedung memisahkan komplek GT1–GT2 dan GT3–GT4. Bus duct abu-abu masuk dari dinding ke tiap trafo.');
+register(powerHouse,'Power House — Dua Gedung 60 m','Gedung power house biru-oranye terpisah dua, panjang 60 m per gedung (ukuran lapangan), dihubungkan jembatan penghubung 20 m: gedung unit 1-2 di kiri dan gedung unit 3-4 di kanan, di antaranya jalan pemisah dengan jembatan penghubung tertutup biru berjendela melintasi di ketinggian. Struktur kuning di atas tiap gedung, di belakang baris UAT dan common. GT1–GT4 di baris depan menghadap jalan aspal, tiap auxiliary UAT di belakang main unit-nya dekat dinding gedung ini, common di samping kanan UAT1 dan kanan UAT3. Jalan akses masuk gedung memisahkan komplek GT1–GT2 dan GT3–GT4. Bus duct pipa gede abu-abu masuk dari dinding ke tiap main unit GT melintas di atas UAT-nya, dan pipa gede tiap UAT langsung naik vertikal menyatu ke pipa main unit di atasnya.');
 
 /* ---------- shared trafo parts ---------- */
 var fanBlades=[];
@@ -882,23 +883,23 @@ var FRONT_Z=2, BACK_Z=-6.8; /* GT menghadap jalan di depan; UAT/common di belaka
 var gt=placeTrafo('gt',makeMain(true,-35,FRONT_Z,'GT 1'),-35,FRONT_Z,'GT 1 — Main Transformer',
   'Main trafo unit 1 di baris depan menghadap jalan utama: badan abu-abu besar, 9 kipas radiator merah 3×3 menghadap jalan, bushing hitam tinggi, conservator horizontal. Auxiliary UAT1 berada tepat di belakangnya, dipisah tembok api; common unit 1-2 di kanan UAT1. Komplek GT1 dipisah dari komplek GT2 oleh jalan akses masuk gedung. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C — cabang Deluge kompleknya independent per trafo.');
 var uat=placeTrafo('uat',makeAux(true,-35,BACK_Z,'UAT1'),-35,BACK_Z,'UAT1 — Auxiliary Transformer',
-  'Auxiliary trafo unit 1 di belakang main unit GT1, lebih dekat dinding power house. Radiator fin dua sisi, ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri, box merah push-pull di jalur antara tembok api dan pagarnya. Common unit 1-2 berada di samping kanannya.');
+  'Auxiliary trafo unit 1 di belakang main unit GT1, lebih dekat dinding power house. Radiator fin dua sisi, ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri, box merah push-pull di jalur antara tembok api dan pagarnya. Common unit 1-2 berada di samping kanannya. Pipa gede (bus duct) UAT1 langsung naik vertikal menyatu ke pipa gede main unit GT1 di atasnya.');
 var common=placeTrafo('common',makeCommon(true,-25.75,BACK_Z,'(1-2)'),-25.75,BACK_Z,'Common Transformer (B&D) — Bersama Unit 1-2',
   'Common bersama unit 1 dan 2, di samping kanan UAT1 dalam komplek GT1, di baris belakang dekat power house: tangki conservator silinder horizontal panjang hampir selebar badan trafo, di atas-samping badan (bukan di atas tengahnya) ditopang struktur baja miring, radiator fin dua sisi, ring deluge merah mengelilingi trafo termasuk area tangki mengikuti jalur pipa fire suppression existing: horizontal setinggi pagar atas, riser turun di sudut kanan, jalur bawah dekat gravel, nozzle pendent + sensor 95°C, box merah push-pull. Di kanan komplek ini ada jalan akses masuk gedung yang memisahkannya dari komplek GT2.');
 placeTrafo('gt2',makeMain(true,-10.5,FRONT_Z,'GT 2'),-10.5,FRONT_Z,'GT 2 — Main Transformer',
   'Main trafo unit 2 di baris depan menghadap jalan utama, identik GT1, dipisah dari komplek GT1 oleh jalan akses masuk gedung di kirinya; di kanannya jalan pemisah menuju komplek GT3-4, dengan jembatan penghubung antar gedung melintasi di atasnya. Auxiliary UAT2 tepat di belakangnya; common-nya bersama unit 1 di komplek GT1, di kanan UAT1. Ring deluge + sensor 95°C sendiri.');
 placeTrafo('uat2',makeAux(true,-10.5,BACK_Z,'UAT2','02 LGR 001 UAT'),-10.5,BACK_Z,'UAT2 — Auxiliary Transformer (02 LGR 001 UAT)',
-  'Auxiliary trafo unit 2 di belakang main unit GT2, dekat power house, tag 02 LGR 001 UAT. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri — cabang Deluge kompleknya independent per trafo.');
+  'Auxiliary trafo unit 2 di belakang main unit GT2, dekat power house, tag 02 LGR 001 UAT. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri — cabang Deluge kompleknya independent per trafo. Pipa gede (bus duct) UAT2 langsung naik vertikal menyatu ke pipa gede main unit GT2 di atasnya.');
 placeTrafo('gt3',makeMain(true,10.5,FRONT_Z,'GT 3'),10.5,FRONT_Z,'GT 3 — Main Transformer',
   'Main trafo unit 3 di baris depan menghadap jalan utama, polanya sama seperti GT1, di seberang jalan pemisah gedung dari komplek GT1-2 dengan jembatan penghubung di atas jalan itu: auxiliary UAT3 di belakangnya, common unit 3-4 di samping kanan UAT3 dalam komplek GT3, dan jalan akses masuk gedung memisahkan komplek GT3 dari komplek GT4. Ring deluge + sensor 95°C sendiri.');
 placeTrafo('uat3',makeAux(true,10.5,BACK_Z,'UAT3'),10.5,BACK_Z,'UAT3 — Auxiliary Transformer',
-  'Auxiliary trafo unit 3 di belakang main unit GT3, dekat power house. Common unit 3-4 berada di samping kanannya. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri.');
+  'Auxiliary trafo unit 3 di belakang main unit GT3, dekat power house. Common unit 3-4 berada di samping kanannya. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri. Pipa gede (bus duct) UAT3 langsung naik vertikal menyatu ke pipa gede main unit GT3 di atasnya.');
 placeTrafo('common34',makeCommon(true,19.75,BACK_Z,'(3-4)'),19.75,BACK_Z,'Common Transformer (B&D) — Bersama Unit 3-4',
   'Common bersama unit 3 dan 4, di samping kanan UAT3 dalam komplek GT3, di baris belakang dekat power house: tangki conservator silinder horizontal panjang hampir selebar badan trafo, di atas-samping badan (bukan di atas tengahnya) ditopang struktur baja miring, ring deluge merah mengelilingi trafo termasuk area tangki mengikuti jalur pipa fire suppression existing (horizontal setinggi pagar atas, riser sudut kanan, jalur bawah dekat gravel) + sensor 95°C. Di kanannya jalan akses masuk gedung memisahkan komplek GT3 dari komplek GT4. GT3 begitu seperti GT1.');
 placeTrafo('gt4',makeMain(true,35,FRONT_Z,'GT 4'),35,FRONT_Z,'GT 4 — Main Transformer',
   'Main trafo unit 4 di baris depan menghadap jalan utama, identik GT3, dipisah dari komplek GT3 oleh jalan akses masuk gedung di kirinya. Auxiliary UAT4 tepat di belakangnya; common-nya bersama unit 3 di komplek GT3, di kanan UAT3. Ring deluge + sensor 95°C sendiri.');
 placeTrafo('uat4',makeAux(true,35,BACK_Z,'UAT4','04 LGR 001 UAT'),35,BACK_Z,'UAT4 — Auxiliary Transformer (04 LGR 001 UAT)',
-  'Auxiliary trafo unit 4 di belakang main unit GT4, dekat power house, tag 04 LGR 001 UAT. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri — cabang Deluge kompleknya independent per trafo.');
+  'Auxiliary trafo unit 4 di belakang main unit GT4, dekat power house, tag 04 LGR 001 UAT. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri — cabang Deluge kompleknya independent per trafo. Pipa gede (bus duct) UAT4 langsung naik vertikal menyatu ke pipa gede main unit GT4 di atasnya.');
 
 /* papan kuning nama di pagar depan tiap trafo + AWAS + box manual push-pull */
 [['GT 1',-37.6,5.82],['GT 2',-13.1,5.82],['GT 3',7.9,5.82],['GT 4',32.4,5.82],
@@ -996,9 +997,32 @@ box(0.08,0.7,1.2,M.phDark,1.22,1.85,-0.4,guardHut).castShadow=false;
 var canopy=box(2.2,0.1,0.85,M.phTeal,0,2.38,1.9,guardHut); canopy.rotation.x=0.16;
 register(guardHut,'Bangunan Biru Kecil','Bangunan biru kecil beratap oranye di sisi kiri celah jalan pemisah gedung, berhadapan dengan tangki Pelumas Rotor di seberang jalan.');
 
-/* bus duct tiga jalur dari dinding power house ke tiap trafo */
+/* bus duct pipa gede tiga jalur dari dinding power house ke tiap main unit GT,
+   melintas di atas UAT-nya (y 6,25) lalu turun ke bushing GT */
 [-35,-10.5,10.5,35].forEach(function(x){busDuct(scene,x,6.25,FRONT_Z-0.6);});
-[-35,-10.5,10.5,35].forEach(function(x){busDuct(scene,x,4.85,BACK_Z-0.4);});
+/* pipa gede (bus duct) UAT1-UAT4 menyambung ke pipa main unit: dari atas UAT
+   langsung NAIK vertikal menyatu ke pipa gede GT di atasnya — ketiga fasa
+   sejajar persis dengan jalur bus duct GT (dx sama, x sama), jadi risernya
+   lurus tegak dan tee-nya pas di pipa main unit. Tidak ada lagi jalur
+   mendatar terpisah dari UAT ke dinding power house. Ini pipa gede abu-abu
+   yang konek ke trafo, BUKAN pipa merah deluge — pipa merah hanya ring atas, ring bawah, dan riser di dalam pagar tiap trafo. */
+[[-35,'UAT1','GT1'],[-10.5,'UAT2','GT2'],[10.5,'UAT3','GT3'],[35,'UAT4','GT4']].forEach(function(u){
+  var g=new THREE.Group(); g.position.set(u[0],0,0); scene.add(g);
+  var zR=BACK_Z-0.4; /* -7,2: di atas bushing UAT, tepat di bawah jalur pipa gede GT */
+  [-0.85,0,0.85].forEach(function(dx){
+    cyl(0.34,0.34,6.25-4.85,M.tank,dx,(6.25+4.85)/2,zR,g,18); /* riser vertikal lurus naik */
+    var tee=new THREE.Mesh(new THREE.SphereGeometry(0.38,16,12),M.tankDark);
+    tee.position.set(dx,6.25,zR); tee.castShadow=true; g.add(tee); /* menyatu ke pipa main unit */
+    cyl(0.42,0.42,0.13,M.tankDark,dx,5.84,zR,g,18); /* flange collar tepat di bawah sambungan */
+    var elbow=new THREE.Mesh(new THREE.SphereGeometry(0.37,16,12),M.tankDark);
+    elbow.position.set(dx,4.85,zR); elbow.castShadow=true; g.add(elbow);
+    cyl(0.3,0.34,1.1,M.tankDark,dx,4.85-0.55,zR,g,16); /* turun menyambung ke bushing UAT */
+  });
+  register(g,'Pipa Gede (Bus Duct) '+u[1]+' → Main Unit '+u[2],
+    'Pipa gede (bus duct) '+u[1]+' menyambung ke pipa main unit '+u[2]+': ketiga jalurnya dari atas '+u[1]+
+    ' langsung naik vertikal menyatu ke pipa gede '+u[2]+' yang melintas di atasnya, rapi satu jalur lurus ke atas — tidak ada lagi jalur mendatar terpisah dari '+u[1]+
+    ' ke dinding power house. Ini pipa gede abu-abu yang konek ke trafo, bukan pipa merah deluge. Sama untuk keempat UAT1–UAT4.');
+});
 [-26,19.5].forEach(function(x){busDuct(scene,x,5.4,BACK_Z-1.0);});
 var towers=new THREE.Group(); scene.add(towers);
 [-26,19.5].forEach(function(x){latticeTower(towers,x,-11.8,4.6);});
