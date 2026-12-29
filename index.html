@@ -18,6 +18,24 @@
   #title p{margin:3px 0 0;font-size:11.5px;line-height:1.35;color:#bcd4e4}
   #status{margin-top:7px;display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.6px;padding:4px 9px;border-radius:999px;background:#14608f;color:#eaf6ff}
   #status.n2{background:#5b6b76}
+  #status.alarm{background:#c1271f;color:#fff;animation:blink 1s steps(2,start) infinite}
+  @keyframes blink{50%{background:#7a1610}}
+  /* sensor panel inside title plate */
+  #sensorUI{pointer-events:auto;margin-top:9px;border-top:1px solid rgba(255,255,255,.16);padding-top:8px}
+  #sensorUI .srow{display:flex;align-items:center;gap:8px}
+  #sensorUI .slabel{font-size:10.5px;font-weight:700;letter-spacing:.5px;color:#ffd9a8}
+  #tempRead{margin-left:auto;font-size:20px;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+  #sensorChip{font-size:10px;font-weight:800;letter-spacing:.6px;padding:4px 9px;border-radius:999px;background:#2fae4e;color:#fff}
+  #sensorChip.active{background:#c1271f;animation:blink 1s steps(2,start) infinite}
+  #gauge{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.16);margin:19px 0 3px;overflow:visible}
+  #gaugeFill{height:100%;width:14%;border-radius:99px;background:linear-gradient(90deg,#3f9fd8,#f2c418,#e2543a);transition:width .15s linear}
+  #gaugeMark{position:absolute;top:-3px;left:59.1%;width:2px;height:14px;background:#fff;border-radius:2px}
+  #gaugeMark span{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:9.5px;font-weight:700;color:#ffd9a8;white-space:nowrap}
+  #tempSlider{width:100%;height:28px;accent-color:#e2543a;cursor:pointer;margin:2px 0 0}
+  #sensorUI .sbtns{display:flex;gap:7px;margin-top:4px}
+  #sensorUI .sbtns button{flex:1;min-height:38px;font-size:12.5px;padding:6px 8px}
+  #btnFire{background:#c1271f;color:#fff}
+  #btnFire:disabled{opacity:.55}
   #copyIn{display:none;margin-top:5px;font-size:10px;color:#9fb8c9}
   #hint{top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;padding:8px 11px;font-size:11px;color:#cfe2ef;pointer-events:none;text-align:right}
   #copyright{left:10px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);padding:6px 11px;font-size:11px;color:#d7e7f2;pointer-events:none;border-radius:999px}
@@ -50,7 +68,8 @@
   #err{position:absolute;inset:auto 10px 90px 10px;display:none;background:#7a1610;color:#fff;padding:12px 14px;border-radius:12px;font-size:13px;z-index:50}
   @media (max-width:640px){
     #hint{display:none}
-    #title{padding:8px 11px;max-width:72vw}
+    #title{padding:8px 11px;max-width:min(88vw,350px)}
+    #tempRead{font-size:17px}
     #title h1{font-size:14px}
     #title p{display:none}
     #status{margin-top:5px;font-size:9.5px}
@@ -71,8 +90,22 @@
 
 <div class="plate" id="title">
   <h1><span class="red">Deluge System</span> Trafo — IP Bukit Asam</h1>
-  <p>Ilustrasi awal survey: ring pipa merah + nozzle menyemprot badan trafo dari semua sisi.</p>
-  <span id="status">MODE: UPGRADE AIR OTOMATIS</span><div id="copyIn">© Design by Frydho Agam</div>
+  <p>Ilustrasi awal survey: satu ring pipa merah di atas + nozzle menyemprot badan trafo dari semua sisi.</p>
+  <span id="status">MODE: UPGRADE AIR OTOMATIS</span>
+  <div id="sensorUI">
+    <div class="srow">
+      <span class="slabel">SENSOR SUHU<br>AUTO AKTIF 95°C</span>
+      <span id="tempRead">45°C</span>
+      <span id="sensorChip">STANDBY</span>
+    </div>
+    <div id="gauge"><div id="gaugeFill"></div><div id="gaugeMark"><span>95°C</span></div></div>
+    <input id="tempSlider" type="range" min="30" max="140" step="1" value="45" aria-label="Simulasi suhu sensor">
+    <div class="sbtns">
+      <button id="btnFire">Simulasi Kebakaran</button>
+      <button id="btnCool">Reset Suhu</button>
+    </div>
+  </div>
+  <div id="copyIn">© Design by Frydho Agam</div>
 </div>
 
 <div class="plate" id="hint">Geser untuk memutar<br>Cubit / scroll untuk zoom<br>Ketuk komponen untuk info</div>
@@ -84,8 +117,8 @@
     <li>Total <b>10 trafo</b> — skema <b>1 trafo 1 deluge</b>.</li>
     <li>Existing: <b>nitrogen manual</b> → rencana upgrade <b>air otomatis</b> (permintaan asesmen NP pusat).</li>
     <li>Suplai air dari <b>hydrant</b>, didukung <b>tank air 10 m³</b>.</li>
-    <li>Ring pipa mengelilingi trafo, nozzle mengarah ke badan trafo untuk coverage merata.</li>
-    <li>Temperatur pemicu nozzle: <b>dipastikan di lapangan</b>.</li>
+    <li>Satu ring pipa di level atas mengelilingi trafo, nozzle mengarah ke badan trafo untuk coverage merata.</li>
+    <li>Sensor temperatur (linear heat detector) di ring: <b>auto aktif pada 95°C</b> — deluge menyemprot otomatis tanpa operator.</li>
   </ul>
   <div class="note">Catatan: model ini ilustrasi konsep untuk diskusi survey — bukan gambar fabrikasi. Dimensi, jumlah nozzle, dan routing pipa wajib verifikasi lapangan.</div>
 </div>
@@ -100,7 +133,7 @@
 <div id="err"></div>
 
 <div class="plate" id="bar">
-  <button id="btnSpray">■ Matikan Semprotan</button>
+  <button id="btnSpray">▶ Semprot Manual</button>
   <div class="seg" role="group" aria-label="Mode sistem">
     <button id="modeAir" class="mode-on">Upgrade Air</button>
     <button id="modeN2">Existing N₂</button>
@@ -5101,13 +5134,12 @@ function buildRing(y,hw,hd,spacing){
   }
   return curve;
 }
-buildRing(3.45,4.95,4.05,1.2);
-buildRing(1.75,4.95,4.05,1.4);
+buildRing(3.45,4.95,4.05,1.05); /* satu ring saja, level atas */
 /* support posts */
 [[-4.95,-4.05],[4.95,-4.05],[-4.95,4.05],[4.95,4.05],[0,-4.05],[0,4.05]].forEach(function(p){
   cyl(0.07,0.09,3.45,M.steelDark,p[0],1.72,p[1],ringGroup,12);
   box(0.4,0.14,0.4,M.curb,p[0],0.25,p[1],ringGroup);
-  [1.75,3.45].forEach(function(y){
+  [3.45].forEach(function(y){
     var clamp=new THREE.Mesh(new THREE.TorusGeometry(0.12,0.035,8,16),M.steelDark);
     clamp.position.set(p[0],y,p[1]); clamp.rotation.x=Math.PI/2; ringGroup.add(clamp);
   });
@@ -5115,7 +5147,41 @@ buildRing(1.75,4.95,4.05,1.4);
 /* riser from valve station to ring */
 pipeBetween(new THREE.Vector3(4.95,3.45,4.05),new THREE.Vector3(4.95,0.55,4.05),0.085,M.red,ringGroup);
 pipeBetween(new THREE.Vector3(4.95,0.55,4.05),new THREE.Vector3(6.6,0.55,4.6),0.085,M.red,ringGroup);
-register(ringGroup,'Ring Pipa Deluge + Nozzle','Pipa merah dua level mengelilingi trafo di ketinggian badan atas dan tengah. Nozzle-nozzle di sepanjang ring mengarah ke badan trafo agar coverage semprotan merata dari semua sisi, sesuai video referensi.');
+register(ringGroup,'Ring Pipa Deluge + Nozzle','Satu ring pipa merah di level atas mengelilingi trafo. Nozzle-nozzle di sepanjang ring mengarah turun ke badan trafo agar coverage semprotan merata dari semua sisi, sesuai video referensi.');
+
+/* ---------- SENSOR TEMPERATUR 95°C (linear heat detector) ---------- */
+var sensorGroup=new THREE.Group(); scene.add(sensorGroup);
+var sensorLedMat=std(0x2fae4e,0.3,0,{emissive:0x1d7a36,emissiveIntensity:1.2});
+(function(){
+  /* kabel linear heat detector mengikuti ring, sedikit di atas pipa */
+  var pts=roundedRectPoints(4.95,4.05,1.1,3.64);
+  var curve=new THREE.CatmullRomCurve3(pts,true);
+  var cableMat=std(0xe2543a,0.45,0.1,{emissive:0x7a2412,emissiveIntensity:0.35});
+  var cable=new THREE.Mesh(new THREE.TubeGeometry(curve,110,0.03,8,true),cableMat);
+  cable.castShadow=true; sensorGroup.add(cable);
+  /* klip pengikat kabel ke pipa */
+  for(var i=0;i<16;i++){
+    var p=curve.getPointAt(i/16);
+    box(0.07,0.2,0.07,M.steelDark,p.x,3.55,p.z,sensorGroup);
+  }
+  /* kepala detektor panas di 4 sisi, menghadap trafo, dengan LED status */
+  [[0,4.05], [0,-4.05], [4.95,0], [-4.95,0]].forEach(function(p){
+    var g=new THREE.Group(); g.position.set(p[0],3.78,p[1]); sensorGroup.add(g);
+    g.lookAt(0,3.55,0);
+    var head=cyl(0.09,0.11,0.3,M.white,0,0,0,g,14); head.rotation.x=Math.PI/2;
+    var nose=cyl(0.045,0.075,0.12,M.red,0,0,0.2,g,12); nose.rotation.x=Math.PI/2;
+    var led=new THREE.Mesh(new THREE.SphereGeometry(0.045,10,8),sensorLedMat);
+    led.position.set(0,0.13,0.05); g.add(led);
+    pipeBetween(new THREE.Vector3(p[0],3.45,p[1]),new THREE.Vector3(p[0],3.72,p[1]),0.035,M.steelDark,sensorGroup);
+  });
+  /* junction box sensor di tiang depan kanan */
+  box(0.34,0.44,0.16,M.cabinet,4.95,2.6,4.22,sensorGroup);
+  var jbLed=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8),sensorLedMat);
+  jbLed.position.set(4.95,2.72,4.32); sensorGroup.add(jbLed);
+})();
+var sensorLight=new THREE.PointLight(0xff3b2e,0,14,1.6);
+sensorLight.position.set(0,4.4,4.6); scene.add(sensorLight);
+register(sensorGroup,'Sensor Temperatur 95°C — Auto Aktif','Linear heat detector (kabel oranye) mengikuti ring pipa plus kepala detektor panas di empat sisi trafo. Saat suhu mencapai 95°C sensor memicu deluge valve membuka otomatis dan semprotan aktif tanpa operator. Di bawah 95°C sistem standby. Coba tombol Simulasi Kebakaran atau geser slider suhu.');
 
 /* ---------- DELUGE VALVE STATION ---------- */
 var valveGroup=new THREE.Group(); valveGroup.position.set(7.3,0,5.1); valveGroup.rotation.y=-0.6; scene.add(valveGroup);
@@ -5139,7 +5205,7 @@ box(0.55,0.8,0.3,M.cabinet,-0.75,0.95,0.45,valveGroup);
 var lampMat=std(0x2fae4e,0.3,0,{emissive:0x1d7a36,emissiveIntensity:0.9});
 var lamp=new THREE.Mesh(new THREE.SphereGeometry(0.055,12,10),lampMat);
 lamp.position.set(-0.75,1.22,0.62); valveGroup.add(lamp);
-register(valveGroup,'Deluge Valve Station','Stasiun katup deluge: titik kendali aliran ke ring pipa, lengkap dengan handwheel, pressure gauge, dan panel kontrol. Pada skema upgrade, katup membuka otomatis saat pemicu temperatur bekerja.');
+register(valveGroup,'Deluge Valve Station','Stasiun katup deluge: titik kendali aliran ke ring pipa, lengkap dengan handwheel, pressure gauge, dan panel kontrol. Pada skema upgrade, katup membuka otomatis saat sensor temperatur mencapai 95°C.');
 
 /* ---------- HYDRANT ---------- */
 var hydrant=new THREE.Group(); hydrant.position.set(9.6,0,2.2); scene.add(hydrant);
@@ -5195,7 +5261,7 @@ function makeLabel(text,x,y,z,color){
   g.fillStyle='rgba(10,28,40,.85)';
   var r=26; g.beginPath(); g.roundRect(6,14,500,84,r); g.fill();
   g.strokeStyle=color||'#ff6b5e'; g.lineWidth=5; g.stroke();
-  g.fillStyle='#f2f8fc'; g.font='700 42px system-ui,sans-serif';
+  g.fillStyle='#f2f8fc'; g.font='700 '+(text.length>17?33:42)+'px system-ui,sans-serif';
   g.textAlign='center'; g.textBaseline='middle';
   g.fillText(text,256,58);
   var tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace;
@@ -5205,7 +5271,8 @@ function makeLabel(text,x,y,z,color){
 }
 makeLabel('TRAFO DAYA',0,6.9,0,'#c8a24a');
 makeLabel('RING PIPA DELUGE',-5.1,4.15,4.2);
-makeLabel('NOZZLE',5.3,2.3,4.3,'#e8a13a');
+makeLabel('NOZZLE',5.35,4.05,4.35,'#e8a13a');
+makeLabel('SENSOR 95°C — AUTO AKTIF',0,4.55,4.35,'#e2543a');
 makeLabel('DELUGE VALVE',7.3,2.35,5.1);
 makeLabel('HYDRANT',9.6,2.15,2.2);
 makeLabel('TANK AIR 10 m³',-9.8,3.95,-4.6,'#5ea8d8');
@@ -5279,19 +5346,53 @@ function updateSpray(dt,time){
 }
 
 /* ---------- state & UI ---------- */
-var spraying=true, mode='air';
+var spraying=false, mode='air';
+var manualSpray=false, sensorTemp=45, sensorActive=false, simFire=false;
+var SENSOR_TRIP=95;
 var btnSpray=document.getElementById('btnSpray');
 var statusEl=document.getElementById('status');
-function setSpray(on){
+var tempRead=document.getElementById('tempRead'), sensorChip=document.getElementById('sensorChip');
+var tempSlider=document.getElementById('tempSlider'), gaugeFill=document.getElementById('gaugeFill');
+var btnFire=document.getElementById('btnFire');
+function refreshSpray(){
+  var on=manualSpray||(sensorActive&&mode==='air');
   spraying=on;
   spray.visible=on; jetGroup.visible=on;
   mists.forEach(function(m){m.visible=on;});
-  btnSpray.textContent=on?'■ Matikan Semprotan':'▶ Nyalakan Semprotan';
-  btnSpray.classList.toggle('off',!on);
+  btnSpray.textContent=manualSpray?'■ Matikan Manual':'▶ Semprot Manual';
+  btnSpray.classList.toggle('off',!manualSpray);
   lampMat.color.set(on?0x2fae4e:0x8a8f93);
   lampMat.emissive.set(on?0x1d7a36:0x222222);
 }
-btnSpray.addEventListener('click',function(){setSpray(!spraying); wheelSpin=6;});
+function updateSensorUI(){
+  var t=Math.round(sensorTemp);
+  tempRead.textContent=t+'°C';
+  tempRead.style.color=sensorActive?'#ff8a7a':'#fff';
+  if(document.activeElement!==tempSlider)tempSlider.value=t;
+  gaugeFill.style.width=Math.max(0,Math.min(100,(sensorTemp-30)/110*100))+'%';
+  var autoOn=sensorActive&&mode==='air';
+  sensorChip.textContent=autoOn?'AKTIF — DELUGE ON':(sensorActive?'95°C! (MODE N₂ MANUAL)':'STANDBY');
+  sensorChip.classList.toggle('active',sensorActive);
+  statusEl.classList.toggle('alarm',autoOn);
+  statusEl.textContent=autoOn?'⚠ '+t+'°C ≥ 95°C — DELUGE AKTIF OTOMATIS'
+    :(mode==='air'?'MODE: UPGRADE AIR OTOMATIS':'MODE: EXISTING NITROGEN MANUAL');
+  sensorLedMat.color.set(sensorActive?0xff3b2e:0x2fae4e);
+  sensorLedMat.emissive.set(sensorActive?0xc1271f:0x1d7a36);
+  if(!sensorActive)sensorLight.intensity=0;
+}
+function setTemp(v){
+  var was=sensorActive;
+  sensorTemp=Math.max(30,Math.min(140,v));
+  sensorActive=sensorTemp>=SENSOR_TRIP;
+  if(sensorActive&&!was&&mode==='air')wheelSpin=6; /* valve membuka otomatis */
+  updateSensorUI(); refreshSpray();
+}
+btnSpray.addEventListener('click',function(){manualSpray=!manualSpray; refreshSpray(); wheelSpin=6;});
+tempSlider.addEventListener('input',function(){simFire=false;btnFire.disabled=false;setTemp(parseFloat(tempSlider.value));});
+btnFire.addEventListener('click',function(){simFire=true;btnFire.disabled=true;});
+document.getElementById('btnCool').addEventListener('click',function(){
+  simFire=false;btnFire.disabled=false;setTemp(45);
+});
 
 var modeAirBtn=document.getElementById('modeAir'), modeN2Btn=document.getElementById('modeN2');
 function setMode(m){
@@ -5300,13 +5401,13 @@ function setMode(m){
   modeAirBtn.classList.toggle('mode-on',air);
   modeN2Btn.classList.toggle('mode-on',!air);
   modeN2Btn.classList.toggle('n2',!air);
-  statusEl.textContent=air?'MODE: UPGRADE AIR OTOMATIS':'MODE: EXISTING NITROGEN MANUAL';
   statusEl.classList.toggle('n2',!air);
   n2Group.visible=!air; n2Pipe.visible=!air; n2Label.visible=!air&&labelGroup.visible;
   pMat.color.set(air?0xbfe2ff:0xf4f7f8);
   pMat.opacity=air?0.85:0.55;
   pMat.size=air?0.26:0.36; jetMat.color.set(air?0x9fd4ff:0xf4f7f8); jetMat.opacity=air?0.16:0.10;
   mists.forEach(function(ms){ms.material.opacity=air?0.14:0.22;});
+  updateSensorUI(); refreshSpray();
 }
 modeAirBtn.addEventListener('click',function(){setMode('air');});
 modeN2Btn.addEventListener('click',function(){setMode('n2');});
@@ -5357,8 +5458,17 @@ function animate(){
   requestAnimationFrame(animate);
   var rawDt=clock.getDelta(); frameAcc+=rawDt;
   if(frameAcc<1/32) return;               /* cap ~30fps: ringan di HP */
-  var dt=Math.min(frameAcc,0.05), t=clock.elapsedTime; frameAcc=0;
+  var dtReal=frameAcc, dt=Math.min(frameAcc,0.05), t=clock.elapsedTime; frameAcc=0;
   controls.update();
+  if(simFire){ /* suhu naik sampai melewati ambang 95°C lalu stabil */
+    setTemp(sensorTemp+Math.min(dtReal,0.5)*8);
+    if(sensorTemp>=125){simFire=false;btnFire.disabled=false;}
+  }
+  if(sensorActive){ /* LED + lampu alarm berkedip */
+    var blink=(Math.sin(t*9)>0)?1:0.15;
+    sensorLedMat.emissiveIntensity=blink*2.2;
+    sensorLight.intensity=(mode==='air')?blink*26:0;
+  }else sensorLedMat.emissiveIntensity=1.2;
   if(spraying) updateSpray(dt,t);
   wet.material.opacity+=(((spraying&&mode==='air')?0.42:0)-wet.material.opacity)*Math.min(1,dt*0.7);
   fanBlades.forEach(function(f,i){f.rotation.z+=dt*(5+i);});
@@ -5374,7 +5484,7 @@ function animate(){
     fpsAcc=0;fpsN=0;fpsTimer=0;
   }
 }
-setSpray(true); setMode('air');
+setMode('air'); setTemp(45); /* standby: semprotan aktif otomatis di 95°C */
 animate();
 
 addEventListener('resize',function(){
