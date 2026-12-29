@@ -87,7 +87,7 @@
 
 <div class="plate" id="title">
   <h1><span class="red">Deluge System</span> Trafo — IP Bukit Asam</h1>
-  <p><b>GT1–GT4 baris depan</b> menghadap jalan aspal, tiap <b>UAT di belakang main unit-nya</b> dekat power house. <b>Common di samping kanan UAT1</b> (unit 1-2) dan <b>kanan UAT3</b> (unit 3-4). Antara komplek <b>GT1-2</b> dan <b>GT3-4</b> ada <b>jarak lebar karena jalan pemisah</b> — <b>gedung power house terpisah dua</b> tanpa dinding/atap yang menyambung, hanya <b>jembatan penghubung tertutup</b> di ketinggian yang melintasi jalan di tengahnya. Komplek GT1–GT2 dan GT3–GT4 juga dipisah jalan akses masuk gedung. Tiap trafo ring deluge sendiri — 1 trafo 1 deluge.</p>
+  <p><b>GT1–GT4 baris depan</b> menghadap jalan aspal, tiap <b>UAT di belakang main unit-nya</b> dekat power house. <b>Common di samping kanan UAT1</b> (unit 1-2) dan <b>kanan UAT3</b> (unit 3-4). Antara komplek <b>GT1-2</b> dan <b>GT3-4</b> ada <b>jarak lebar karena jalan pemisah</b> — <b>gedung power house terpisah dua</b> tanpa dinding/atap yang menyambung, hanya <b>jembatan penghubung tertutup</b> di ketinggian yang melintasi jalan di tengahnya. Komplek GT1–GT2 dan GT3–GT4 juga dipisah jalan akses masuk gedung. Tiap trafo ring deluge atas+bawah sendiri — 1 trafo 1 deluge.</p>
   <span id="status">MODE: UPGRADE AIR OTOMATIS</span>
   <div id="sensorUI">
     <div class="srow">
@@ -116,10 +116,10 @@
     <li><b>Common di samping kanan UAT</b>: common unit 1-2 di kanan UAT1 dalam komplek GT1, common unit 3-4 di kanan UAT3 dalam komplek GT3 — GT3 begitu seperti GT1.</li>
     <li>Komplek <b>GT1 dan GT2 dipisah jalan akses masuk ke dalam gedung</b>, begitu pula <b>GT3 dan GT4</b> — jalan akses aspal tegak lurus dari jalan utama di depan, di sela komplek, masuk sampai ke power house di belakang.</li>
     <li>Antara komplek <b>GT1-2</b> dan <b>GT3-4</b> ada <b>jarak lebar karena jalan pemisah di tengah</b>: gedung power house <b>terpisah dua gedung</b> (unit 1-2 dan unit 3-4) tanpa dinding atau atap yang menyambung, hanya <b>jembatan penghubung tertutup biru berjendela</b> di ketinggian yang melintasi jalan, ditopang kolom di kedua tepi jalan. Di sisi celah jalan ada <b>tangki oranye Pelumas Rotor</b> dan <b>bangunan biru kecil</b>.</li>
-    <li>Total <b>10 trafo</b>: <b>4 main (GT)</b> + <b>4 auxiliary (UAT)</b> + <b>2 common</b> — skema <b>1 trafo 1 deluge</b>, tiap trafo papan nama, ring deluge, dan sensor 95°C sendiri.</li>
+    <li>Total <b>10 trafo</b>: <b>4 main (GT)</b> + <b>4 auxiliary (UAT)</b> + <b>2 common</b> — skema <b>1 trafo 1 deluge</b>, tiap trafo papan nama, ring deluge atas+bawah, dan sensor 95°C sendiri.</li>
     <li>Existing: <b>nitrogen manual</b> (box merah push-pull di depan pagar) → rencana upgrade <b>air otomatis</b> sesuai asesmen NP pusat.</li>
     <li>Suplai air dari <b>hydrant</b>, didukung <b>tank air 10 m³</b>.</li>
-    <li>Tiap trafo: satu <b>ring pipa merah level atas</b> dengan nozzle pendent mengarah ke badan trafo.</li>
+    <li>Tiap trafo (GT1–4, UAT1–4, kedua common): <b>pipa merah fire suppression dua level atas+bawah</b> seperti existing — <b>ring atas</b> setinggi badan atas/pagar atas dengan <b>pendent nozzle</b> menggantung mengarah ke badan trafo, <b>ring bawah</b> dekat gravel, dihubungkan <b>riser vertikal di sudut</b>, semua di dalam pagar tidak menempel badan. Common: jalur paling atas melintas di atas tangki conservator samping, jalur horizontal utama setinggi pagar atas di bawah tangki.</li>
     <li>Sensor temperatur di ring: <b>auto aktif pada 95°C</b> — deluge menyemprot otomatis tanpa operator. Semprotan bisa dipilih per trafo atau semua.</li>
   </ul>
   <div class="note">Catatan: model ilustrasi konsep dari foto &amp; video survey — bukan gambar fabrikasi. Dimensi, jumlah nozzle, dan routing pipa wajib verifikasi lapangan.</div>
@@ -590,7 +590,7 @@ function buildDeluge(parent,hw,hd,ringY,detail){
   for(var i=0;i<count;i++){
     var pos=curve.getPointAt((i+0.5)/count);
     var inward=new THREE.Vector3(-pos.x,0,-pos.z).normalize();
-    var dir=inward.clone(); dir.y=-0.55; dir.normalize();
+    var dir=inward.clone(); dir.y=-0.85; dir.normalize(); /* pendent nozzle menggantung dari pipa atas */
     if(detail){
       var stub=cyl(0.04,0.04,0.2,M.redDark,pos.x,pos.y,pos.z,g,8);
       stub.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
@@ -606,10 +606,14 @@ function buildDeluge(parent,hw,hd,ringY,detail){
     cyl(0.06,0.075,ringY,M.yellow,p[0],ringY/2,p[1],g,10);
     box(0.34,0.14,0.34,M.curb,p[0],0.24,p[1],g);
   });
-  /* pipa merah bawah melintasi gravel pit + riser ke box manual */
-  pipeBetween(new THREE.Vector3(-hw,0.42,hd-0.35),new THREE.Vector3(hw,0.42,hd-0.35),0.07,M.red,g);
-  pipeBetween(new THREE.Vector3(hw,ringY,hd),new THREE.Vector3(hw,0.42,hd),0.07,M.red,g);
-  pipeBetween(new THREE.Vector3(hw,0.42,hd),new THREE.Vector3(hw,0.42,hd-0.35),0.07,M.red,g);
+  /* pipa merah ATAS-BAWAH (foto existing): ring bawah tertutup dekat gravel di dalam pagar,
+     dihubungkan riser vertikal di kedua sudut depan ke ring atas */
+  var lowCurve=new THREE.CatmullRomCurve3(roundedRectPoints(hw,hd,0.9,0.42),true);
+  var lowTube=new THREE.Mesh(new THREE.TubeGeometry(lowCurve,96,0.06,10,true),M.red);
+  lowTube.castShadow=true; g.add(lowTube);
+  [-hw,hw].forEach(function(rx){
+    pipeBetween(new THREE.Vector3(rx,0.42,hd),new THREE.Vector3(rx,ringY,hd),0.065,M.red,g);
+  });
   if(detail){
     /* kabel linear heat detector mengikuti ring */
     var scurve=new THREE.CatmullRomCurve3(roundedRectPoints(hw,hd,0.9,ringY+0.17),true);
@@ -696,28 +700,64 @@ function makeAux(detail,px,pz,name,tag){
 }
 function makeCommon(detail,px,pz,name){
   var g=new THREE.Group(); g.position.set(px||0,0,pz||0);
-  var wet=gravelPit(g,4.0,3.3);
-  chainFence(g,4.0,3.3,2.25);
+  var wet=gravelPit(g,4.25,3.3);
+  chainFence(g,4.25,3.3,2.25);
   tankBody(g,4.3,2.9,2.9,0.5);
   radiatorFins(g,3.9,2.4,1.88,0.8);
   radiatorFins(g,3.9,2.4,-1.88,0.8);
-  /* conservator silinder besar di atas */
-  conservator(g,0,4.85,0,4.4,0.88);
-  [-1.5,1.5].forEach(function(x){
-    pipeBetween(new THREE.Vector3(x,3.5,0),new THREE.Vector3(x,4.25,0),0.09,M.steelDark,g);
-    pipeBetween(new THREE.Vector3(x,3.5,0.8),new THREE.Vector3(x,4.2,0.15),0.05,M.steelDark,g);
+  /* tangki conservator: silinder horizontal PANJANG hampir selebar badan trafo
+     (foto survey), di atas-samping badan offset ke belakang + kanan, BUKAN di atas tengah badan */
+  var TKX=0.3,TKY=4.32,TKZ=-1.08,TKR=0.78,TKL=4.2;
+  var tkBody=cyl(TKR,TKR,TKL,M.tank,TKX,TKY,TKZ,g,28); tkBody.rotation.z=Math.PI/2;
+  [-1,1].forEach(function(side){
+    var ex=TKX+side*TKL/2;
+    var flange=cyl(TKR*0.98,TKR*0.98,0.1,M.tankDark,ex+side*0.03,TKY,TKZ,g,28); flange.rotation.z=Math.PI/2;
+    var cap=cyl(TKR*0.8,TKR*0.8,0.09,M.white,ex+side*0.1,TKY,TKZ,g,28); cap.rotation.z=Math.PI/2;
+    for(var tb=0;tb<14;tb++){
+      var ta=tb/14*Math.PI*2;
+      var bolt=cyl(0.035,0.035,0.07,M.steelDark,ex+side*0.13,TKY+Math.cos(ta)*TKR*0.9,TKZ+Math.sin(ta)*TKR*0.9,g,8);
+      bolt.rotation.z=Math.PI/2;
+    }
+    var hub=cyl(0.09,0.09,0.12,M.steelDark,ex+side*0.17,TKY,TKZ,g,12); hub.rotation.z=Math.PI/2;
   });
-  [-1.5,0,1.5].forEach(function(x){bushing(g,x,3.6,-1.0,1.25,0.13);});
+  /* penopang tangki: pedestal di atas badan + struktur baja miring di sisi belakang/kanan seperti foto */
+  [-1.25,1.55].forEach(function(sx){
+    box(0.55,0.34,0.9,M.steelDark,sx,3.62,TKZ,g);
+    pipeBetween(new THREE.Vector3(sx,3.45,-0.15),new THREE.Vector3(sx,TKY-TKR+0.12,TKZ+0.35),0.055,M.steelDark,g);
+    pipeBetween(new THREE.Vector3(sx,0.25,-2.55),new THREE.Vector3(sx,TKY-TKR-0.02,TKZ-0.25),0.06,M.steelDark,g);
+    cyl(0.07,0.085,TKY-TKR,M.steelDark,sx,(TKY-TKR)/2,-2.55,g,10);
+    box(0.42,0.16,0.42,M.curb,sx,0.08,-2.55,g);
+  });
+  pipeBetween(new THREE.Vector3(-1.25,0.35,-2.55),new THREE.Vector3(1.55,TKY-TKR-0.15,-2.55),0.045,M.steelDark,g);
+  pipeBetween(new THREE.Vector3(1.55,0.35,-2.55),new THREE.Vector3(-1.25,TKY-TKR-0.15,-2.55),0.045,M.steelDark,g);
+  /* pipa penghubung tangki ke badan trafo */
+  pipeBetween(new THREE.Vector3(-0.6,3.5,-0.55),new THREE.Vector3(-0.6,TKY-TKR+0.15,TKZ+0.2),0.09,M.steelDark,g);
+  pipeBetween(new THREE.Vector3(1.1,3.5,-0.55),new THREE.Vector3(1.1,TKY-TKR+0.15,TKZ+0.2),0.07,M.steelDark,g);
+  /* pipa merah-coklat existing melintasi atas tangki, turun di kedua ujungnya (foto) */
+  var existPipe=std(0xa85a4a,0.5,0.3);
+  pipeBetween(new THREE.Vector3(-1.55,TKY+TKR+0.32,TKZ+0.55),new THREE.Vector3(2.05,TKY+TKR+0.32,TKZ+0.55),0.045,existPipe,g);
+  [-1.55,2.05].forEach(function(px2){
+    pipeBetween(new THREE.Vector3(px2,2.62,TKZ+0.55),new THREE.Vector3(px2,TKY+TKR+0.32,TKZ+0.55),0.045,existPipe,g);
+  });
+  [-1.5,0,1.5].forEach(function(x){bushing(g,x,3.6,0.75,1.05,0.13);});
   var plate=new THREE.Mesh(new THREE.PlaneGeometry(1.9,0.95),
     new THREE.MeshStandardMaterial({map:plateTex([{t:'COMMON',b:1,s:76},{t:'B&D TRANSFORMER '+(name||''),s:36}],'#eef2f4','#14507a','#14507a'),roughness:0.5}));
-  plate.position.set(0,2.55,1.49); g.add(plate);
-  box(0.9,1.5,0.42,M.cabinet,2.55,1.4,0.4,g);
+  plate.position.set(-0.35,2.88,2.34); g.add(plate);
+  box(0.95,1.5,0.45,M.cabinet,1.62,1.5,2.02,g);
   var gauges=[];
   [-0.55,0,0.55].forEach(function(x){
-    var gg=cyl(0.17,0.17,0.09,M.white,x,1.85,1.5,g,16); gg.rotation.x=Math.PI/2; gauges.push(gg);
+    var gg=cyl(0.17,0.17,0.09,M.white,x-0.35,2.12,2.34,g,16); gg.rotation.x=Math.PI/2; gauges.push(gg);
   });
-  /* ring di atas conservator */
-  var deluge=buildDeluge(g,3.6,2.95,6.05,detail);
+  /* ring deluge atas mengelilingi trafo termasuk area tangki di samping-atas badan */
+  var deluge=buildDeluge(g,3.8,3.0,5.55,detail);
+  /* jalur pipa fire suppression existing (foto): horizontal melintang setinggi pagar atas
+     mengelilingi depan-belakang-sisi, riser turun vertikal di sudut kanan, jalur bawah dekat gravel */
+  var PY=2.62,PX=3.8,PZ=3.0,LY=0.42;
+  pipeBetween(new THREE.Vector3(-PX,PY,PZ),new THREE.Vector3(PX,PY,PZ),0.06,M.red,g);
+  pipeBetween(new THREE.Vector3(-PX,PY,-PZ),new THREE.Vector3(PX,PY,-PZ),0.06,M.red,g);
+  pipeBetween(new THREE.Vector3(-PX,PY,-PZ),new THREE.Vector3(-PX,PY,PZ),0.06,M.red,g);
+  pipeBetween(new THREE.Vector3(PX,PY,-PZ),new THREE.Vector3(PX,PY,PZ),0.06,M.red,g);
+
   return {group:g,wet:wet,nozzles:deluge.nozzles,ringGroup:deluge.group};
 }
 
@@ -733,25 +773,25 @@ function placeTrafo(key,built,x,z,title,body){
 }
 var FRONT_Z=2, BACK_Z=-6.8; /* GT menghadap jalan di depan; UAT/common di belakangnya dekat power house */
 var gt=placeTrafo('gt',makeMain(true,-35,FRONT_Z,'GT 1'),-35,FRONT_Z,'GT 1 — Main Transformer',
-  'Main trafo unit 1 di baris depan menghadap jalan utama: badan abu-abu besar, 9 kipas radiator merah 3×3 menghadap jalan, bushing hitam tinggi, conservator horizontal. Auxiliary UAT1 berada tepat di belakangnya, dipisah tembok api; common unit 1-2 di kanan UAT1. Komplek GT1 dipisah dari komplek GT2 oleh jalan akses masuk gedung. Ring deluge merah level atas + sensor 95°C — 1 trafo 1 deluge.');
+  'Main trafo unit 1 di baris depan menghadap jalan utama: badan abu-abu besar, 9 kipas radiator merah 3×3 menghadap jalan, bushing hitam tinggi, conservator horizontal. Auxiliary UAT1 berada tepat di belakangnya, dipisah tembok api; common unit 1-2 di kanan UAT1. Komplek GT1 dipisah dari komplek GT2 oleh jalan akses masuk gedung. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C — 1 trafo 1 deluge.');
 var uat=placeTrafo('uat',makeAux(true,-35,BACK_Z,'UAT1'),-35,BACK_Z,'UAT1 — Auxiliary Transformer',
-  'Auxiliary trafo unit 1 di belakang main unit GT1, lebih dekat dinding power house. Radiator fin dua sisi, ring pipa merah level atas + sensor 95°C sendiri, box merah push-pull di jalur antara tembok api dan pagarnya. Common unit 1-2 berada di samping kanannya.');
-var common=placeTrafo('common',makeCommon(true,-26,BACK_Z,'(1-2)'),-26,BACK_Z,'Common Transformer (B&D) — Bersama Unit 1-2',
-  'Common bersama unit 1 dan 2, di samping kanan UAT1 dalam komplek GT1, di baris belakang dekat power house: conservator silinder besar di atas, radiator fin dua sisi, ring pipa merah di atas conservator dengan nozzle pendent + sensor 95°C, box merah push-pull. Di kanan komplek ini ada jalan akses masuk gedung yang memisahkannya dari komplek GT2.');
+  'Auxiliary trafo unit 1 di belakang main unit GT1, lebih dekat dinding power house. Radiator fin dua sisi, ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri, box merah push-pull di jalur antara tembok api dan pagarnya. Common unit 1-2 berada di samping kanannya.');
+var common=placeTrafo('common',makeCommon(true,-25.75,BACK_Z,'(1-2)'),-25.75,BACK_Z,'Common Transformer (B&D) — Bersama Unit 1-2',
+  'Common bersama unit 1 dan 2, di samping kanan UAT1 dalam komplek GT1, di baris belakang dekat power house: tangki conservator silinder horizontal panjang hampir selebar badan trafo, di atas-samping badan (bukan di atas tengahnya) ditopang struktur baja miring, radiator fin dua sisi, ring deluge merah mengelilingi trafo termasuk area tangki mengikuti jalur pipa fire suppression existing: horizontal setinggi pagar atas, riser turun di sudut kanan, jalur bawah dekat gravel, nozzle pendent + sensor 95°C, box merah push-pull. Di kanan komplek ini ada jalan akses masuk gedung yang memisahkannya dari komplek GT2.');
 placeTrafo('gt2',makeMain(true,-10.5,FRONT_Z,'GT 2'),-10.5,FRONT_Z,'GT 2 — Main Transformer',
   'Main trafo unit 2 di baris depan menghadap jalan utama, identik GT1, dipisah dari komplek GT1 oleh jalan akses masuk gedung di kirinya; di kanannya jalan pemisah menuju komplek GT3-4, dengan jembatan penghubung antar gedung melintasi di atasnya. Auxiliary UAT2 tepat di belakangnya; common-nya bersama unit 1 di komplek GT1, di kanan UAT1. Ring deluge + sensor 95°C sendiri.');
 placeTrafo('uat2',makeAux(true,-10.5,BACK_Z,'UAT2','02 LGR 001 UAT'),-10.5,BACK_Z,'UAT2 — Auxiliary Transformer (02 LGR 001 UAT)',
-  'Auxiliary trafo unit 2 di belakang main unit GT2, dekat power house, tag 02 LGR 001 UAT. Ring pipa merah level atas + sensor 95°C sendiri — 1 trafo 1 deluge.');
+  'Auxiliary trafo unit 2 di belakang main unit GT2, dekat power house, tag 02 LGR 001 UAT. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri — 1 trafo 1 deluge.');
 placeTrafo('gt3',makeMain(true,10.5,FRONT_Z,'GT 3'),10.5,FRONT_Z,'GT 3 — Main Transformer',
   'Main trafo unit 3 di baris depan menghadap jalan utama, polanya sama seperti GT1, di seberang jalan pemisah gedung dari komplek GT1-2 dengan jembatan penghubung di atas jalan itu: auxiliary UAT3 di belakangnya, common unit 3-4 di samping kanan UAT3 dalam komplek GT3, dan jalan akses masuk gedung memisahkan komplek GT3 dari komplek GT4. Ring deluge + sensor 95°C sendiri.');
 placeTrafo('uat3',makeAux(true,10.5,BACK_Z,'UAT3'),10.5,BACK_Z,'UAT3 — Auxiliary Transformer',
-  'Auxiliary trafo unit 3 di belakang main unit GT3, dekat power house. Common unit 3-4 berada di samping kanannya. Ring pipa merah level atas + sensor 95°C sendiri.');
-placeTrafo('common34',makeCommon(true,19.5,BACK_Z,'(3-4)'),19.5,BACK_Z,'Common Transformer (B&D) — Bersama Unit 3-4',
-  'Common bersama unit 3 dan 4, di samping kanan UAT3 dalam komplek GT3, di baris belakang dekat power house: conservator silinder besar di atas, ring pipa merah di atas conservator + sensor 95°C. Di kanannya jalan akses masuk gedung memisahkan komplek GT3 dari komplek GT4. GT3 begitu seperti GT1.');
+  'Auxiliary trafo unit 3 di belakang main unit GT3, dekat power house. Common unit 3-4 berada di samping kanannya. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri.');
+placeTrafo('common34',makeCommon(true,19.75,BACK_Z,'(3-4)'),19.75,BACK_Z,'Common Transformer (B&D) — Bersama Unit 3-4',
+  'Common bersama unit 3 dan 4, di samping kanan UAT3 dalam komplek GT3, di baris belakang dekat power house: tangki conservator silinder horizontal panjang hampir selebar badan trafo, di atas-samping badan (bukan di atas tengahnya) ditopang struktur baja miring, ring deluge merah mengelilingi trafo termasuk area tangki mengikuti jalur pipa fire suppression existing (horizontal setinggi pagar atas, riser sudut kanan, jalur bawah dekat gravel) + sensor 95°C. Di kanannya jalan akses masuk gedung memisahkan komplek GT3 dari komplek GT4. GT3 begitu seperti GT1.');
 placeTrafo('gt4',makeMain(true,35,FRONT_Z,'GT 4'),35,FRONT_Z,'GT 4 — Main Transformer',
   'Main trafo unit 4 di baris depan menghadap jalan utama, identik GT3, dipisah dari komplek GT3 oleh jalan akses masuk gedung di kirinya. Auxiliary UAT4 tepat di belakangnya; common-nya bersama unit 3 di komplek GT3, di kanan UAT3. Ring deluge + sensor 95°C sendiri.');
 placeTrafo('uat4',makeAux(true,35,BACK_Z,'UAT4','04 LGR 001 UAT'),35,BACK_Z,'UAT4 — Auxiliary Transformer (04 LGR 001 UAT)',
-  'Auxiliary trafo unit 4 di belakang main unit GT4, dekat power house, tag 04 LGR 001 UAT. Ring pipa merah level atas + sensor 95°C sendiri — 1 trafo 1 deluge.');
+  'Auxiliary trafo unit 4 di belakang main unit GT4, dekat power house, tag 04 LGR 001 UAT. Ring pipa merah atas+bawah + riser sudut, pendent nozzle, sensor 95°C sendiri — 1 trafo 1 deluge.');
 
 /* papan kuning nama di pagar depan tiap trafo + AWAS + box manual push-pull */
 [['GT 1',-37.6,5.82],['GT 2',-13.1,5.82],['GT 3',7.9,5.82],['GT 4',32.4,5.82],
