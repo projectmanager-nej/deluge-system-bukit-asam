@@ -204,8 +204,8 @@
     <li>Satu deluge per komplek, tetapi <b>cabang tiap trafo independent</b>: sensor temperatur <b>95°C per trafo</b> menyalakan semprotan trafo itu saja secara automatic — trafo lain di komplek yang sama <b>tetap diam, tidak ikut menyembur</b>.</li>
     <li><b>Override manual per trafo</b> dari menu (dan box merah push-pull di depan pagar tiap trafo): trafo bisa dinyalakan manual satu-satu tanpa menyalakan trafo lain.</li>
     <li><b>Semua pipa merah deluge di dalam pagar</b>: tiap trafo hanya ring atas, ring bawah, dan riser vertikal di dalam pagarnya masing-masing — tidak ada pipa merah penghubung antar trafo dan tidak ada pipa merah di luar pagar.</li>
-    <li>Ukuran lapangan: <b>panjang gedung power house 60 m</b> per gedung, <b>celah antar gedung 20 m</b>, dan <b>jembatan penghubung 20 m tepat di tengah celah</b> itu — ujung jembatan rata dengan tepi dalam kedua gedung (garis + label dimensi di model).</li>
-    <li>GT1–GT4 baris depan menghadap jalan aspal, tiap UAT di belakang main unit-nya dekat power house, common di samping kanan UAT1 dan kanan UAT3. Gedung power house terpisah dua oleh jalan pemisah, hanya jembatan penghubung tertutup di ketinggian yang menyambung.</li>
+    <li>Ukuran lapangan: <b>panjang gedung power house 60 m</b> per gedung, <b>celah antar gedung 20 m</b>, dan <b>jembatan penghubung 20 m melintasi celah itu di sisi belakang gedung</b>, sejajar tepi belakang power house menjauhi deretan trafo dan jalan depan — ujung jembatan rata dengan tepi dalam kedua gedung (garis + label dimensi di model).</li>
+    <li>GT1–GT4 baris depan menghadap jalan aspal, tiap UAT di belakang main unit-nya dekat power house, common di samping kanan UAT1 dan kanan UAT3. Gedung power house terpisah dua oleh jalan pemisah, hanya jembatan penghubung tertutup di ketinggian sisi belakang gedung yang menyambung.</li>
     <li>Tiap trafo: <b>pipa merah fire suppression dua level atas+bawah</b> seperti existing — ring atas dengan pendent nozzle <b>menyemprot turun</b>, ring bawah dekat gravel dengan nozzle <b>menyemprot naik ke badan trafo</b>, riser vertikal di sudut. Saat deluge aktif, semprotan keluar <b>dari atas dan bawah sekaligus</b>, hanya di trafo yang aktif. Tangki common silinder horizontal panjang di sebelah badan, bukan di atasnya.</li>
     <li><b>Pipa gede (bus duct) UAT1–UAT4 menyambung ke pipa main unit (GT)</b>: dari atas tiap UAT, ketiga jalur pipa gede abu-abu langsung <b>naik vertikal menyatu</b> ke pipa gede main unit yang melintas di atasnya — rapi satu jalur lurus ke atas, tidak ada lagi jalur mendatar terpisah dari UAT ke dinding power house. Ini pipa gede yang konek ke trafo, bukan pipa merah deluge.</li>
     <li>Existing: <b>nitrogen manual</b> → rencana upgrade <b>air otomatis</b> sesuai asesmen NP pusat. Suplai dari <b>hydrant</b> + <b>tank air 10 m³</b>.</li>
@@ -522,7 +522,7 @@ var powerHouse=new THREE.Group(); powerHouse.position.set(0,0,-3.5); scene.add(p
   k3.position.set(42.5,1.85,6.0); scene.add(k3);
   box(0.08,1.9,0.08,M.steelDark,42.5,0.95,5.95);
 })();
-register(powerHouse,'Power House — Dua Gedung 60 m','Gedung power house biru-oranye terpisah dua, panjang 60 m per gedung (ukuran lapangan), dihubungkan jembatan penghubung 20 m: gedung unit 1-2 di kiri dan gedung unit 3-4 di kanan, di antaranya jalan pemisah dengan jembatan penghubung tertutup biru berjendela melintasi di ketinggian. Struktur kuning di atas tiap gedung, di belakang baris UAT dan common. GT1–GT4 di baris depan menghadap jalan aspal, tiap auxiliary UAT di belakang main unit-nya dekat dinding gedung ini, common di samping kanan UAT1 dan kanan UAT3. Jalan akses masuk gedung memisahkan komplek GT1–GT2 dan GT3–GT4. Bus duct pipa gede abu-abu masuk dari dinding ke tiap main unit GT melintas di atas UAT-nya, dan pipa gede tiap UAT langsung naik vertikal menyatu ke pipa main unit di atasnya.');
+register(powerHouse,'Power House — Dua Gedung 60 m','Gedung power house biru-oranye terpisah dua, panjang 60 m per gedung (ukuran lapangan), dihubungkan jembatan penghubung 20 m: gedung unit 1-2 di kiri dan gedung unit 3-4 di kanan, di antaranya jalan pemisah dengan jembatan penghubung tertutup biru berjendela melintasi di ketinggian di sisi belakang gedung, sejajar tepi belakang power house. Struktur kuning di atas tiap gedung, di belakang baris UAT dan common. GT1–GT4 di baris depan menghadap jalan aspal, tiap auxiliary UAT di belakang main unit-nya dekat dinding gedung ini, common di samping kanan UAT1 dan kanan UAT3. Jalan akses masuk gedung memisahkan komplek GT1–GT2 dan GT3–GT4. Bus duct pipa gede abu-abu masuk dari dinding ke tiap main unit GT melintas di atas UAT-nya, dan pipa gede tiap UAT langsung naik vertikal menyatu ke pipa main unit di atasnya.');
 
 /* ---------- shared trafo parts ---------- */
 var fanBlades=[];
@@ -947,30 +947,37 @@ pipeBetween(new THREE.Vector3(-10,0.12,6.3),new THREE.Vector3(10,0.12,6.3),0.05,
 [-10,10].forEach(function(tx){
   pipeBetween(new THREE.Vector3(tx,0.12,5.85),new THREE.Vector3(tx,0.12,6.75),0.05,M.yellow,centralRoad);
 });
-register(centralRoad,'Jalan Pemisah Gedung Unit 1-2 dan 3-4','Jalan aspal lebar 16 m tepat di tengah celah 20 m antar gedung (tepi dalam gedung x=-10 dan x=10, garis dimensi kuning di tanah depan), memberi jarak antara komplek GT1-2 dan komplek GT3-4: jalan ini melintas di celahnya dari jalan utama di depan sampai ke belakang gedung, dan jembatan penghubung 20 m melintasinya di ketinggian, tepat di tengah celah.');
+register(centralRoad,'Jalan Pemisah Gedung Unit 1-2 dan 3-4','Jalan aspal lebar 16 m tepat di tengah celah 20 m antar gedung (tepi dalam gedung x=-10 dan x=10, garis dimensi kuning di tanah depan), memberi jarak antara komplek GT1-2 dan komplek GT3-4: jalan ini melintas di celahnya dari jalan utama di depan sampai ke belakang gedung, dan jembatan penghubung 20 m melintasinya di ketinggian di sisi belakang gedung, sejajar tepi belakang power house.');
 var bridge=new THREE.Group(); scene.add(bridge);
-box(20,2.8,2.8,M.phBlue,0,7.0,-12.9,bridge);                        /* koridor tertutup biru PANJANG 20 m (ukuran Ido), satu-satunya penghubung dua gedung 60 m */
-box(19,1.15,0.16,M.phDark,0,7.55,-11.46,bridge).castShadow=false;   /* pita jendela depan */
-box(19,1.15,0.16,M.phDark,0,7.55,-14.34,bridge).castShadow=false;   /* pita jendela belakang */
-for(var bm=-9;bm<=9.01;bm+=1.5) box(0.12,1.15,0.07,M.phWhite,bm,7.55,-11.36,bridge).castShadow=false;
-box(19.6,1.05,0.14,M.phTeal,0,6.15,-11.46,bridge).castShadow=false; /* panel teal bawah jendela */
-box(20.2,0.32,3.0,M.phOrange,0,8.55,-12.9,bridge);                  /* trim oranye atas */
-box(20.2,0.3,3.0,M.phOrange,0,5.45,-12.9,bridge);                   /* trim oranye bawah */
-box(20.4,0.22,3.3,M.phWhite,0,8.82,-12.9,bridge);                   /* atap */
+/* posisi jembatan sesuai garis hijau Ido: di SISI BELAKANG gedung (sisi power house,
+   menjauhi deretan trafo & jalan depan), bukan di depan fasad. Dinding belakang gedung
+   di z=-22,5 (pusat gedung z=-18, kedalaman 9 m), jadi muka belakang jembatan rata
+   tepi belakang gedung: pusat z=-21,1, membentang z=-22,5..-19,7 di dalam kedalaman
+   gedung. Panjang tetap 20 m melintasi celah antar gedung, ujung x=-10 dan x=10
+   rata tepi dalam kedua gedung 60 m. */
+var BRIDGE_Z=-21.1;
+box(20,2.8,2.8,M.phBlue,0,7.0,BRIDGE_Z,bridge);                     /* koridor tertutup biru PANJANG 20 m (ukuran Ido), satu-satunya penghubung dua gedung 60 m */
+box(19,1.15,0.16,M.phDark,0,7.55,BRIDGE_Z+1.44,bridge).castShadow=false;   /* pita jendela depan */
+box(19,1.15,0.16,M.phDark,0,7.55,BRIDGE_Z-1.44,bridge).castShadow=false;   /* pita jendela belakang, rata tepi belakang gedung */
+for(var bm=-9;bm<=9.01;bm+=1.5) box(0.12,1.15,0.07,M.phWhite,bm,7.55,BRIDGE_Z+1.54,bridge).castShadow=false;
+box(19.6,1.05,0.14,M.phTeal,0,6.15,BRIDGE_Z+1.44,bridge).castShadow=false; /* panel teal bawah jendela */
+box(20.2,0.32,3.0,M.phOrange,0,8.55,BRIDGE_Z,bridge);               /* trim oranye atas */
+box(20.2,0.3,3.0,M.phOrange,0,5.45,BRIDGE_Z,bridge);                /* trim oranye bawah */
+box(20.4,0.22,3.3,M.phWhite,0,8.82,BRIDGE_Z,bridge);                /* atap */
 [-8.6,8.6].forEach(function(bx){ /* kolom di kedua tepi jalan pemisah, di dalam celah 20 m */
-  [-13.9,-11.9].forEach(function(bz){
+  [BRIDGE_Z-1.0,BRIDGE_Z+1.0].forEach(function(bz){
     cyl(0.22,0.27,5.45,M.phWhite,bx,2.72,bz,bridge,14);
     box(0.8,0.3,0.8,M.curb,bx,0.15,bz,bridge);
   });
 });
-box(17.6,0.35,0.4,M.steelDark,0,5.22,-11.9,bridge);
-box(17.6,0.35,0.4,M.steelDark,0,5.22,-13.9,bridge);
+box(17.6,0.35,0.4,M.steelDark,0,5.22,BRIDGE_Z+1.0,bridge);
+box(17.6,0.35,0.4,M.steelDark,0,5.22,BRIDGE_Z-1.0,bridge);
 /* garis dimensi panjang jembatan 20 m di atas atapnya */
-pipeBetween(new THREE.Vector3(-10,9.55,-12.9),new THREE.Vector3(10,9.55,-12.9),0.05,M.yellow,bridge);
+pipeBetween(new THREE.Vector3(-10,9.55,BRIDGE_Z),new THREE.Vector3(10,9.55,BRIDGE_Z),0.05,M.yellow,bridge);
 [-10,10].forEach(function(tx){
-  pipeBetween(new THREE.Vector3(tx,9.05,-12.9),new THREE.Vector3(tx,10.05,-12.9),0.05,M.yellow,bridge);
+  pipeBetween(new THREE.Vector3(tx,9.05,BRIDGE_Z),new THREE.Vector3(tx,10.05,BRIDGE_Z),0.05,M.yellow,bridge);
 });
-register(bridge,'Jembatan Penghubung 20 m','Jembatan penghubung tertutup biru berjendela panjang 20 m (ukuran lapangan) di ketinggian, tepat di tengah celah 20 m antar gedung: kedua ujungnya rata dengan tepi dalam gedung x=-10 dan x=10, melintasi jalan pemisah dan menghubungkan gedung power house unit 1-2 dengan gedung unit 3-4 — yang ditandai hijau di foto survey. Ditopang kolom putih di kedua tepi jalan, kendaraan lewat bebas di bawahnya.');
+register(bridge,'Jembatan Penghubung 20 m','Jembatan penghubung tertutup biru berjendela panjang 20 m (ukuran lapangan) di ketinggian, di sisi belakang gedung sejajar tepi belakang power house — menjauhi deretan trafo dan jalan depan, sesuai garis hijau Ido. Kedua ujungnya rata dengan tepi dalam gedung x=-10 dan x=10, melintasi celah 20 m dan jalan pemisah di belakang, menghubungkan gedung power house unit 1-2 dengan gedung unit 3-4. Ditopang kolom putih di kedua tepi jalan, kendaraan lewat bebas di bawahnya.');
 /* tangki oranye Pelumas Rotor di sisi kanan celah jalan */
 var rotorTank=new THREE.Group(); rotorTank.position.set(2.2,0,-6.8); scene.add(rotorTank); /* final x=9,2: sisi kanan jalan pemisah di dalam celah 20 m */
 var rtBody=cyl(1.05,1.05,3.8,std(0xc65a32,0.55,0.25),0,1.45,0,rotorTank,24); rtBody.rotation.x=Math.PI/2;
@@ -1128,7 +1135,7 @@ makeLabel('UAT4',35,6.9,BACK_Z,'#5ea8d8',2.6);
 makeLabel('JALAN AKSES MASUK GEDUNG',-18.5,2.5,7.2,'#d7e7f2',3.6);
 makeLabel('JALAN AKSES MASUK GEDUNG',27,2.5,7.2,'#d7e7f2',3.6);
 makeLabel('JALAN PEMISAH GEDUNG',0,2.6,5.5,'#d7e7f2',3.6);
-makeLabel('JEMBATAN PENGHUBUNG · 20 m',0,10.4,-12.9,'#7fd0e8',5.2);
+makeLabel('JEMBATAN PENGHUBUNG · 20 m',0,10.4,-21.1,'#7fd0e8',5.2); /* di atas jembatan sisi belakang gedung */
 makeLabel('GEDUNG 60 m',-33,15.4,-14.5,'#ffd166',6.4);
 makeLabel('GEDUNG 60 m',33,15.4,-14.5,'#ffd166',6.4);
 makeLabel('RING DELUGE + SENSOR 95°C',-26,5.1,-0.5,'#e2543a',3.6);
@@ -1203,7 +1210,7 @@ function updateSpray(built,dt){
   sp.points.geometry.attributes.position.needsUpdate=true;
 }
 
-/* ---------- skala final: gedung 60 m, celah 20 m, jembatan 20 m di tengah ----------
+/* ---------- skala final: gedung 60 m, celah 20 m, jembatan 20 m sisi belakang ----------
    Komplek GT1-2 digeser ke kiri, komplek GT3-4 ke kanan, masing-masing 7 m.
    Hasilnya pusat gedung x=-40 dan x=40 (panjang 60 m: membentang -70..-10 dan
    10..70), tepi dalam x=-10 dan x=10, celah antar gedung tepat 20 m, dan
